@@ -41,5 +41,5 @@ animations = [{
 [node name="kiki" type="AnimatedSprite2D" unique_id=235843676]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"shiny"
-frame_progress = 0.35820377
+frame_progress = 0.57038385
 script = ExtResource("3_5gyt3")

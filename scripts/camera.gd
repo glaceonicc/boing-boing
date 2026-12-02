@@ -8,7 +8,12 @@ func _ready() -> void:
  # FIX OMG
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if position.y > gl.play_y + 10 and position.y > gl.max_y:
+	var tmpy
+	if gl.cameraystop == false or gl.cameraystop == true and position.y > gl.temporarymax_y:
+		tmpy = false
+	else:
+		tmpy = true
+	if position.y > gl.play_y + 10 and position.y > gl.max_y and tmpy == false:
 		position.y =  move_toward(position.y, gl.play_y - 10, 120*delta)
 	
 	$timer/time.text = str(gl.time)

@@ -6,7 +6,7 @@ var go_vector
 var inside = false
 var killed = false
 
-@export var range = 2 #measured in tiles, radius of the sen circle
+@export var range = 2.0 #measured in tiles, radius of the sen circle
 @export var object = "res://elements/spikeball.tscn" #the things that rotate on the circle. putting world0 or something wouldnt be a good idea.
 @export var count = 3 #how many object are there
 @export var speed = 2.5

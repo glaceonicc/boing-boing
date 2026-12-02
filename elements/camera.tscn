@@ -78,16 +78,19 @@ script = ExtResource("1_l6h3d")
 position = Vector2(47, -81)
 
 [node name="1" type="AnimatedSprite2D" parent="hearts" unique_id=674165543]
+visible = false
 position = Vector2(8, 8)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"yes"
 
 [node name="2" type="AnimatedSprite2D" parent="hearts" unique_id=1666097724]
+visible = false
 position = Vector2(24, 8)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"yes"
 
 [node name="3" type="AnimatedSprite2D" parent="hearts" unique_id=1527396121]
+visible = false
 position = Vector2(40, 8)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"yes"
@@ -96,6 +99,7 @@ animation = &"yes"
 position = Vector2(108, -81)
 
 [node name="amount" type="Label" parent="lives" unique_id=129375845]
+visible = false
 offset_left = 18.0
 offset_top = 2.0
 offset_right = 31.0
@@ -104,6 +108,7 @@ text = "x 5"
 label_settings = SubResource("LabelSettings_57qmd")
 
 [node name="symbol" type="AnimatedSprite2D" parent="lives" unique_id=1008478001]
+visible = false
 position = Vector2(8, 8)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 
@@ -121,8 +126,9 @@ label_settings = SubResource("LabelSettings_g4v7s")
 position = Vector2(-65, -81)
 
 [node name="time" type="Label" parent="timer" unique_id=436800417]
+offset_left = 94.0
 offset_top = 2.0
-offset_right = 14.0
+offset_right = 108.0
 offset_bottom = 14.0
 text = "000"
 label_settings = SubResource("LabelSettings_yf5fn")
@@ -132,9 +138,9 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(13, -80)
 
 [node name="amount" type="Label" parent="points" unique_id=133190275]
-offset_left = -1.0
+offset_left = 96.0
 offset_top = 1.0
-offset_right = 28.0
+offset_right = 125.0
 offset_bottom = 13.0
 text = "0"
 label_settings = SubResource("LabelSettings_d0u6y")
@@ -144,17 +150,17 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(-40, -82)
 
 [node name="1" type="AnimatedSprite2D" parent="stars" unique_id=1640000410]
-position = Vector2(8, 8)
+position = Vector2(101, 8)
 sprite_frames = SubResource("SpriteFrames_57qmd")
 animation = &"no"
 
 [node name="2" type="AnimatedSprite2D" parent="stars" unique_id=1359436629]
-position = Vector2(24, 8)
+position = Vector2(117, 8)
 sprite_frames = SubResource("SpriteFrames_57qmd")
 animation = &"no"
 
 [node name="3" type="AnimatedSprite2D" parent="stars" unique_id=1090963425]
-position = Vector2(40, 8)
+position = Vector2(133, 8)
 sprite_frames = SubResource("SpriteFrames_57qmd")
 animation = &"no"
 

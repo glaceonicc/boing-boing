@@ -19,9 +19,9 @@ var bounce = false # checks if you're in a bouncer
 var spike: int # how many spike tiles are you on
 var airtime := 0.0
 var bufferingthing = false
-var holdthing = false
-var boingoverride = false
 var boings = 0 # for floring bounce
+var groundjumpthing = true # i am going kind of insane
+var afterhitstopjump = false # peak coding ;-; ;-; ;-;
 
 var flicker = true # handles the flickering of blinkblocks
 var cycle = 1 # handles spike cycle
@@ -82,105 +82,133 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if gl.pause == false:
-		if active == true:
-			if Input.is_action_pressed("left"):
-				velocity.x = move_toward(velocity.x, -MAXSPEED, SPEED * delta)
-			elif Input.is_action_pressed("right"):
-				velocity.x = move_toward(velocity.x, MAXSPEED, SPEED * delta)
-			else:
-				velocity.x = move_toward(velocity.x, 0, 1.5 * SPEED * delta)
-			
-			if Input.is_action_pressed("up"):
-				velocity.y = move_toward(velocity.y, -MAXSPEED, SPEED * delta)
-			elif Input.is_action_pressed("down"):
-				velocity.y = move_toward(velocity.y, MAXSPEED, SPEED * delta)
-			else:
-				velocity.y = move_toward(velocity.y, 0, 1.5 * SPEED * delta)
-			
-			
-			#ahhhhhhh how to physics
-			# so like: elevation is position.y, and if it's = 0 and you're touching floortiles, that means you're on the ground
-			# vel_y is kind of like velocity.y, but its not a vector
-			# and JUMP_VELOCITY is what you add to velocity to jump
-			# and gravity. the thing that pulls you to the ground and makes you not want to get up anymore. ow.
-			
-			# i searched "how to make gravity" on the internet in order to understand this stuff ;-;
-			
-			if gl.can_jump == true and ground >= 1 and elevation == 0 or Input.is_action_just_pressed("jump") and airtime < 0.04 and ground < 1:
-				vel_y = JUMP_VELOCITY
-			elif elevation <= 0 and elevation > -4 and bounce == true:
-				vel_y = 5.0
-			elif elevation >= 0 and elevation < 12 and boings >= 1 and gl.can_jump == true:
-				vel_y = 4.0
-			elif elevation >= 0 and elevation < 12 and boings >= 1:
-				vel_y = 2.5
-			elif ground >= 1 and elevation <= 0 and elevation > -4:
-				vel_y = 0
-				elevation = 0.0
-				airtime = 0.0
-				gl.combo = 0
-				gl.plus_combo = 0
-			else:
-				vel_y -= gravity * delta
-				airtime += delta
-			
-			if elevation == 0 and spike >= 1:
-				die()
-			
-			elevation = floor(elevation + vel_y)
-			$sprite.position.y = - elevation
-			
-			if ground >= 1 and elevation >= 0 or bounce == true and elevation >= 0 or spike >= 1 and elevation >= 0:
-				$shadow.visible = true
-			else:
-				$shadow.visible = false
-			
-			if elevation >= 0:
-				$dot.visible = true
-				z_index = 6
-			else:
-				$dot.visible = false
-				z_index = -10
-			if elevation <= -500:
-				die()
-			
-			move_and_slide()
-		
-		else:
-			z_index = 6
-			$shadow.visible = false
-			$dot.visible = false
-			if gl.can_jump == true:
-				active = true
-				vel_y = JUMP_VELOCITY
-				$sprite.play("down")
-				$dot.visible = true
-				$shadow.visible = true
-				DisplayServer.window_set_title(levelname)
-				$timer.start()
+		if gl.hitstop == false:
+			if active == true:
+				control(delta)
+				jumping(delta)
+				groundcheck(delta)
+				
+				if elevation == 0 and spike >= 1:
+					die()
+				
+				elevation = floor(elevation + vel_y)
+				$sprite.position.y = - elevation
+				
+				if ground >= 1 and elevation >= 0 or bounce == true and elevation >= 0 or spike >= 1 and elevation >= 0:
+					$shadow.visible = true
+				else:
+					$shadow.visible = false
+				
+				if elevation >= 0:
+					$dot.visible = true
+					z_index = 6
+				else:
+					$dot.visible = false
+					z_index = -10
+				if elevation <= -500:
+					die()
+				
 				move_and_slide()
-		
+			
+			else:
+				z_index = 6
+				$shadow.visible = false
+				$dot.visible = false
+				if gl.can_jump == true:
+					active = true
+					vel_y = JUMP_VELOCITY
+					$sprite.play("down")
+					$dot.visible = true
+					$shadow.visible = true
+					DisplayServer.window_set_title(levelname)
+					$timer.start()
+					move_and_slide()
+		jumpinput()
+		globalupdates()
+	if gl.hitstop == true:
+		$flickertimer.paused = true
+		$spiketimer.paused = true
+		$inputbuffering.paused = true
+	else:
+		$flickertimer.paused = false
+		$spiketimer.paused = false
+		$inputbuffering.paused = false
+	
+# so maybe it'll be easier to understand my own code it i split it into functions like this
+
+func control(delta):
+	if Input.is_action_pressed("left"):
+		velocity.x = move_toward(velocity.x, -MAXSPEED, SPEED * delta)
+	elif Input.is_action_pressed("right"):
+		velocity.x = move_toward(velocity.x, MAXSPEED, SPEED * delta)
+	else:
+		velocity.x = move_toward(velocity.x, 0, 1.5 * SPEED * delta)
+	
+	if Input.is_action_pressed("up"):
+		velocity.y = move_toward(velocity.y, -MAXSPEED, SPEED * delta)
+	elif Input.is_action_pressed("down"):
+		velocity.y = move_toward(velocity.y, MAXSPEED, SPEED * delta)
+	else:
+		velocity.y = move_toward(velocity.y, 0, 1.5 * SPEED * delta)
+
+func jumping(delta):
+	if gl.can_jump == true and ground >= 1 and elevation == 0:
+		vel_y = JUMP_VELOCITY
+	elif (-4 <= elevation and 0 >= elevation) and bounce == true:
+		vel_y = 5.0
+	elif (0 <= elevation and elevation <= 12) and boings >= 1 and gl.can_jump == true:
+		vel_y = 4.0
+	elif elevation >= 0 and elevation < 12 and boings >= 1:
+		vel_y = 2.5
+	elif ground >= 1 and elevation <= 0 and elevation > -4:
+		vel_y = 0
+		elevation = 0.0
+		airtime = 0.0
+		gl.combo = 0
+		gl.plus_combo = 0
+	else:
+		vel_y -= gravity * delta
+		airtime += delta
+
+#bufferingthing -> jump input buffer
+#can_jump ITS A LIE (its the if pressing space thing) (it should be called should_jump)
+
+func jumpinput():
+	if gl.hitstop == false:
 		if Input.is_action_just_pressed("jump"):
-				bufferingthing = true
-				$inputbuffering.start()
+			bufferingthing = true
+			$inputbuffering.start()
 		if Input.is_action_pressed("jump"):
 			bufferingthing = true
-		if bufferingthing == true or holdthing == true:
+		if bufferingthing == true and groundjumpthing == true:
 			gl.can_jump = true
 		else:
 			gl.can_jump = false
-		
-		gl.play_x = position.x
-		gl.play_y = position.y
-		gl.play_pos = position
-		gl.play_elevation = elevation
-		gl.colorflicker = flicker
-		gl.spikecycle = cycle
-		gl.active = active
-		gl.lvlname = levelname #wtf
-		gl.points = gl.cpoints + gl.bcpoints + gl.epoints + gl.bepoints + gl.spoints
-		#print(str(elevation))
-	
+	else:
+		if Input.is_action_just_pressed("jump"):
+			gl.can_jump = true
+
+func groundcheck(delta):
+	if ground >= 1:
+		groundjumpthing = true
+	elif airtime < 0.04:
+		groundjumpthing = true
+	else:
+		groundjumpthing = false
+
+
+func globalupdates():
+	gl.play_x = position.x
+	gl.play_y = position.y
+	gl.play_pos = position
+	gl.play_elevation = elevation
+	gl.colorflicker = flicker
+	gl.spikecycle = cycle
+	gl.active = active
+	gl.lvlname = levelname #wtf
+	gl.points = gl.cpoints + gl.bcpoints + gl.epoints + gl.bepoints + gl.spoints
+
+
 
 # if you're touching at least one ground tile that means you are standing on the ground!
 func _on_g_area_entered(area: Area2D) -> void:
@@ -200,10 +228,7 @@ func _on_g_area_exited(area: Area2D) -> void:
 
 
 func _on_timer_timeout() -> void:
-	gl.time -= 1
-	if gl.time < 0:
-		gl.lives -= 1
-		get_tree().change_scene_to_file(tracks.current_world_scene)
+	pass
 
 
 func _on_death_area_entered(area: Area2D) -> void:
@@ -224,17 +249,7 @@ func _on_death_area_exited(area: Area2D) -> void:
 func die():
 	if gl.pause == false:
 		$timer.stop()
-		if gl.hearts == 1:
-			if gl.lives == 1 and gl.testing == false:
-				get_tree().change_scene_to_file("res://menu/gameover.tscn")
-			elif gl.lives > 1:
-				gl.lives -= 1
-				get_tree().change_scene_to_file(tracks.current_world_scene)
-			else:
-				respawn()
-		else:
-			gl.hearts -= 1
-			respawn()
+		respawn()
 
 func respawn():
 	if gl.checkpointnew == false: # respawning without a checkpoint

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bfv1nhtnq4v4s"]
+
+[ext_resource type="Script" uid="uid://ckta5l3aumrvg" path="res://scripts/maxcamera_ytrigger.gd" id="1_fbj5j"]
+[ext_resource type="Texture2D" uid="uid://ps1av5xj3wkp" path="res://textures/triggers/cameraymax.png" id="2_re5wy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[node name="maxcameraYtrigger" type="Area2D" unique_id=333483861]
+scale = Vector2(1.0112524, 0.9891715)
+script = ExtResource("1_fbj5j")
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=705975436]
+shape = SubResource("RectangleShape2D_g4v7s")
+debug_color = Color(0.6627451, 0.5058824, 0.27058825, 0.14509805)
+
+[node name="icon" type="Sprite2D" parent="." unique_id=63306672]
+texture = ExtResource("2_re5wy")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

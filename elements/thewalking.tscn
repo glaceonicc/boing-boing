@@ -82,6 +82,9 @@ lock_rotation = true
 script = ExtResource("1_b5bfg")
 speed = 1000
 points = 100
+bounce = true
+killable = true
+kill = true
 movement = "chase"
 
 [node name="sight" type="Area2D" parent="." unique_id=974728487]

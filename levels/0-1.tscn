@@ -76,37 +76,31 @@ position = Vector2(32, -826)
 position = Vector2(-8, -952)
 c3 = false
 c4 = false
-c5 = false
 
 [node name="spike2" parent="." unique_id=455036554 instance=ExtResource("15_kjj5b")]
 position = Vector2(8, -952)
 c3 = false
 c4 = false
-c5 = false
 
 [node name="spike3" parent="." unique_id=849835427 instance=ExtResource("15_kjj5b")]
 position = Vector2(-8, -968)
 c1 = false
 c4 = false
-c5 = false
 
 [node name="spike4" parent="." unique_id=1786310871 instance=ExtResource("15_kjj5b")]
 position = Vector2(8, -968)
 c1 = false
 c4 = false
-c5 = false
 
 [node name="spike5" parent="." unique_id=39975084 instance=ExtResource("15_kjj5b")]
 position = Vector2(-8, -984)
 c1 = false
 c2 = false
-c5 = false
 
 [node name="spike6" parent="." unique_id=1008846742 instance=ExtResource("15_kjj5b")]
 position = Vector2(8, -984)
 c1 = false
 c2 = false
-c5 = false
 
 [node name="spike7" parent="." unique_id=1082804136 instance=ExtResource("15_kjj5b")]
 position = Vector2(-8, -1000)
