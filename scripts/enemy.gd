@@ -8,6 +8,7 @@ var ground = 0
 var inside = false
 var killed = false
 var move = false
+var visualkilled = false
 
 var vel_y = 0
 var gravity = 10
@@ -15,6 +16,7 @@ var elevation = 0
 
 @export var speed: int #
 @export var points: int
+@export var hitstoptime = 0.1
 
 @export var flying: bool # if falls off ground
 @export var bounce: bool # if you can bounce from it
@@ -38,25 +40,27 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if gl.active == true: # if game is playing
 		if killed == false: # if alive
+			visualkilled = false
 			if inside == true: # if touching player
 				if killable == true: # script for killable
-					if gl.play_elevation > 5 and gl.play_elevation < 12:
-						if gl.can_jump == true:
-							gl.emit_signal("high_boing")
-						else:
-							gl.emit_signal("boing")
-						gl.epoints+= points
-						killed = true
-						gl.hitstops(0.1)
+					if gl.play_elevation > 5 and gl.play_elevation < 12 and gl.hitstop == false:
+						death()
 				elif bounce == true: # bounce
-					if gl.play_elevation > 5 and gl.play_elevation < 12:
-						if gl.can_jump == true:
+					if gl.play_elevation > 5 and gl.play_elevation < 12 and gl.hitstop == false:
+						gl.hitstop = true
+						await get_tree().create_timer(hitstoptime).timeout
+						gl.hitstop = false
+						if gl.can_jump == true or gl.hitstopjump == true:
+							
 							gl.emit_signal("high_boing")
+							gl.hitstopjump = false
 						else:
 							gl.emit_signal("boing")
+							
 				if 0 <= gl.play_elevation and gl.play_elevation < 5 and kill == true:
 					gl.emit_signal("kill")
 					inside = false
+				# end of if inside == true
 			
 			if flying == false and ground < 1:
 				vel_y -= gravity * delta
@@ -70,7 +74,7 @@ func _process(delta: float) -> void:
 				else:
 					move = false
 			
-			if move == true:
+			if move == true and gl.hitstop == false:
 				if movement == "chase":
 					go_vector = gl.play_pos - position
 					linear_velocity = go_vector.normalized() * speed * delta
@@ -80,21 +84,27 @@ func _process(delta: float) -> void:
 			else:
 				linear_velocity = Vector2(0, 0)
 			
-
+			if sight == true:
+				$sprite.play("walking")
+			else:
+				$sprite.play("idle")
 			
 			elevation = floor(elevation + vel_y)
 			if elevation < -500:
 				gl.points += points
 				killed = true
-		else:
-			visible = false
+		else: # if killed == true
+			if visualkilled == true:
+				visible = false
 			vel_y = 0
 			elevation = 0
+			linear_velocity = Vector2(0, 0)
 		$sprite.position.y = - elevation
-		if sight == true:
-			$sprite.play("walking")
-		else:
-			$sprite.play("idle")
+		
+	else: # if gl.active == false
+		move = false
+		$sprite.play("idle")
+		linear_velocity = Vector2(0, 0)
 
 
 func _on_sight_area_entered(area: Area2D) -> void:
@@ -125,3 +135,19 @@ func _on_kill_area_exited(area: Area2D) -> void:
 		ground -= 1
 	if area.is_in_group("collect"):
 		inside = false
+
+func death():
+	gl.hitstop = true
+	var a = $sprite.get_modulate()
+	$sprite.set_modulate(Color(255.0, 255.0, 255.0))
+	$sprite.play("die")
+	await get_tree().create_timer(hitstoptime).timeout
+	gl.hitstop = false
+	if gl.can_jump == true or gl.hitstopjump == true:
+		gl.emit_signal("high_boing")
+	else:
+		gl.emit_signal("boing")
+	gl.hitstopjump = false
+	gl.epoints+= points
+	killed = true
+	$sprite.play("die")

@@ -6,6 +6,10 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 54.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_4mrk6"]
+atlas = ExtResource("1_t2idg")
+region = Rect2(64, 0, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_b5bfg"]
 atlas = ExtResource("1_t2idg")
 region = Rect2(0, 0, 16, 16)
@@ -32,6 +36,14 @@ region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_57qmd"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4mrk6")
+}],
+"loop": 1,
+"name": &"die",
+"speed": 2.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_b5bfg")
@@ -96,8 +108,7 @@ debug_color = Color(0.83263934, 0.91502297, 1, 0.078431375)
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1926727175]
 z_index = 4
 sprite_frames = SubResource("SpriteFrames_57qmd")
-animation = &"idle"
-frame_progress = 0.34542367
+animation = &"die"
 
 [node name="die" type="Area2D" parent="." unique_id=805278153]
 

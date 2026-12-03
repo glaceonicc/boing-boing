@@ -13,6 +13,7 @@ var active
 var hitstop = false
 var can_jump # so it's called "can_jump" but it's like checking if space is pressed by the hold and bufferthings. so like.
 #use it instead of Input.is_action_just_pressed("jump").
+var hitstopjump # for bouncing off enemies 
 var combo # combo!!!!!!!!!!!!!11
 var plus_combo
 
@@ -83,9 +84,7 @@ signal high_boing
 signal win
 
 func hitstops(tims):
-	hitstop = true
-	await get_tree().create_timer(tims).timeout
-	hitstop = false
+	pass
 
 func _ready() -> void:
 	pass

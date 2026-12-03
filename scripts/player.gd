@@ -21,7 +21,6 @@ var airtime := 0.0
 var bufferingthing = false
 var boings = 0 # for floring bounce
 var groundjumpthing = true # i am going kind of insane
-var afterhitstopjump = false # peak coding ;-; ;-; ;-;
 
 var flicker = true # handles the flickering of blinkblocks
 var cycle = 1 # handles spike cycle
@@ -186,7 +185,7 @@ func jumpinput():
 			gl.can_jump = false
 	else:
 		if Input.is_action_just_pressed("jump"):
-			gl.can_jump = true
+			gl.hitstopjump = true
 
 func groundcheck(delta):
 	if ground >= 1:
