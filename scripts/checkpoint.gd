@@ -15,11 +15,6 @@ func _on_area_entered(area: Area2D) -> void:
 			gl.checkpointnew = true
 			gl.checkpointxy = position
 			
-			if gl.hearts < 3:
-				gl.hearts += 1
-			else:
-				gl.bcpoints += 1000
-			
 			gl.Cstar1 = gl.star1
 			gl.Cstar2 = gl.star2
 			gl.Cstar3 = gl.star3

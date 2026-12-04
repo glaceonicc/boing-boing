@@ -19,7 +19,6 @@ var plus_combo
 
 #level dynamic stuff
 var time
-var hearts = 3
 var star1 = false
 var star2 = false
 var star3 = false
@@ -65,7 +64,6 @@ var lvlname
 var lvltime
 
 # game dynamic stuff
-var lives = 5
 var goldenflowers = 0
 var chromaflowers = 0
 var stars = 0

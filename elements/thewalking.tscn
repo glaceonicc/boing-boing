@@ -3,9 +3,6 @@
 [ext_resource type="Script" uid="uid://dml163yfuh61p" path="res://scripts/enemy.gd" id="1_b5bfg"]
 [ext_resource type="Texture2D" uid="uid://br1e3gvqr386n" path="res://textures/enemies/thewalking1.png" id="1_t2idg"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 54.0
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_4mrk6"]
 atlas = ExtResource("1_t2idg")
 region = Rect2(64, 0, 16, 16)
@@ -73,6 +70,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 54.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(14, 17)
 
@@ -82,8 +82,41 @@ size = Vector2(10.5, 12.75)
 [sub_resource type="CircleShape2D" id="CircleShape2D_yhu1m"]
 radius = 7.017834
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0u6y"]
-size = Vector2(20, 24)
+[sub_resource type="Animation" id="Animation_b5bfg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_4r24l"]
+resource_name = "dissapear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1.8660665, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_83xmm"]
+_data = {
+&"RESET": SubResource("Animation_b5bfg"),
+&"dissapear": SubResource("Animation_4r24l")
+}
 
 [node name="thewalking" type="RigidBody2D" unique_id=1394963580]
 z_index = 4
@@ -99,16 +132,16 @@ killable = true
 kill = true
 movement = "chase"
 
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1926727175]
+z_index = 4
+sprite_frames = SubResource("SpriteFrames_57qmd")
+animation = &"die"
+
 [node name="sight" type="Area2D" parent="." unique_id=974728487]
 
 [node name="area" type="CollisionShape2D" parent="sight" unique_id=158543438]
 shape = SubResource("CircleShape2D_g4v7s")
 debug_color = Color(0.83263934, 0.91502297, 1, 0.078431375)
-
-[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1926727175]
-z_index = 4
-sprite_frames = SubResource("SpriteFrames_57qmd")
-animation = &"die"
 
 [node name="die" type="Area2D" parent="." unique_id=805278153]
 
@@ -129,10 +162,9 @@ position = Vector2(0, -0.5)
 shape = SubResource("CircleShape2D_yhu1m")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
-[node name="wtf" type="Area2D" parent="." unique_id=2001866224]
-
-[node name="hitbox" type="CollisionShape2D" parent="wtf" unique_id=876963761]
-shape = SubResource("RectangleShape2D_d0u6y")
+[node name="animate" type="AnimationPlayer" parent="." unique_id=1553118378]
+root_node = NodePath("../sprite")
+libraries/ = SubResource("AnimationLibrary_83xmm")
 
 [connection signal="area_entered" from="sight" to="." method="_on_sight_area_entered"]
 [connection signal="area_exited" from="sight" to="." method="_on_sight_area_exited"]

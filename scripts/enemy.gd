@@ -8,7 +8,6 @@ var ground = 0
 var inside = false
 var killed = false
 var move = false
-var visualkilled = false
 
 var vel_y = 0
 var gravity = 10
@@ -40,7 +39,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if gl.active == true: # if game is playing
 		if killed == false: # if alive
-			visualkilled = false
 			if inside == true: # if touching player
 				if killable == true: # script for killable
 					if gl.play_elevation > 5 and gl.play_elevation < 12 and gl.hitstop == false:
@@ -57,7 +55,7 @@ func _process(delta: float) -> void:
 						else:
 							gl.emit_signal("boing")
 							
-				if 0 <= gl.play_elevation and gl.play_elevation < 5 and kill == true:
+				if 0 <= gl.play_elevation and gl.play_elevation < 5 and kill == true and elevation > -1:
 					gl.emit_signal("kill")
 					inside = false
 				# end of if inside == true
@@ -90,15 +88,20 @@ func _process(delta: float) -> void:
 				$sprite.play("idle")
 			
 			elevation = floor(elevation + vel_y)
+			if elevation >= 0:
+				z_index = 5
+			else:
+				z_index = -10
+			
 			if elevation < -500:
 				gl.points += points
 				killed = true
-		else: # if killed == true
-			if visualkilled == true:
 				visible = false
+		else: # if killed == true
 			vel_y = 0
 			elevation = 0
 			linear_velocity = Vector2(0, 0)
+			
 		$sprite.position.y = - elevation
 		
 	else: # if gl.active == false
@@ -139,15 +142,25 @@ func _on_kill_area_exited(area: Area2D) -> void:
 func death():
 	gl.hitstop = true
 	var a = $sprite.get_modulate()
-	$sprite.set_modulate(Color(255.0, 255.0, 255.0))
+	$sprite.set_modulate(Color(100.0, 100.0, 100.0))
 	$sprite.play("die")
+	
 	await get_tree().create_timer(hitstoptime).timeout
+	
+	$sprite.set_modulate(a)
+	
 	gl.hitstop = false
 	if gl.can_jump == true or gl.hitstopjump == true:
 		gl.emit_signal("high_boing")
 	else:
 		gl.emit_signal("boing")
+	
 	gl.hitstopjump = false
 	gl.epoints+= points
 	killed = true
 	$sprite.play("die")
+	$animate.play("dissapear")
+	await $animate.animation_finished
+	visible = false
+	$animate.play("RESET")
+	

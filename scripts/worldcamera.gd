@@ -8,4 +8,3 @@ func _process(delta: float) -> void:
 	$"star count".text = str(gl.stars)
 	$"goldf count".text = str(gl.goldenflowers)
 	$"chromaf count".text = str(gl.chromaflowers)
-	$"life count".text = str(gl.lives)

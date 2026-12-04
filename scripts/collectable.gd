@@ -12,14 +12,8 @@ func _process(delta: float) -> void:
 		if type == 1:
 			gl.cpoints += 100
 		if type == 2:
-			if gl.hearts < 3:
-				gl.hearts += 1
-				gl.cpoints += 100
-			else:
-				gl.cpoints += 100
-				gl.bcpoints += 1000
+			gl.cpoints += 500
 		if type == 3:
-			gl.lives += 1
 			gl.cpoints += 1000
 		if type == 4:
 			gl.star1 = true

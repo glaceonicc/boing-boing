@@ -54,7 +54,6 @@ func _ready() -> void:
 	gl.lvltime = time
 	gl.max_y = max_y
 	gl.BPM = BPM
-	gl.hearts = 3
 	gl.points = 0
 	gl.combo = 0
 	gl.plus_combo = 0
@@ -85,7 +84,6 @@ func _physics_process(delta: float) -> void:
 			if active == true:
 				control(delta)
 				jumping(delta)
-				groundcheck(delta)
 				
 				if elevation == 0 and spike >= 1:
 					die()
@@ -122,6 +120,7 @@ func _physics_process(delta: float) -> void:
 					DisplayServer.window_set_title(levelname)
 					$timer.start()
 					move_and_slide()
+		groundcheck(delta)
 		jumpinput()
 		globalupdates()
 	if gl.hitstop == true:
