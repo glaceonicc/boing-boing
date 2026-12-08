@@ -8,6 +8,7 @@ var ground = 0
 var inside = false
 var killed = false
 var move = false
+var resets = false
 
 var vel_y = 0
 var gravity = 10
@@ -39,6 +40,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if gl.active == true: # if game is playing
 		if killed == false: # if alive
+			resets = false
 			if inside == true: # if touching player
 				if killable == true: # script for killable
 					if gl.play_elevation > 5 and gl.play_elevation < 12 and gl.hitstop == false:
@@ -48,7 +50,7 @@ func _process(delta: float) -> void:
 						gl.hitstop = true
 						await get_tree().create_timer(hitstoptime).timeout
 						gl.hitstop = false
-						if gl.can_jump == true or gl.hitstopjump == true:
+						if gl.can_bounce == true or gl.hitstopjump == true:
 							
 							gl.emit_signal("high_boing")
 							gl.hitstopjump = false
@@ -93,10 +95,16 @@ func _process(delta: float) -> void:
 			else:
 				z_index = -10
 			
-			if elevation < -500:
-				gl.points += points
+			if elevation < -300:
+				gl.epoints += points
 				killed = true
 				visible = false
+				go_vector = base
+				linear_velocity = Vector2(0, 0)
+				position = base
+				vel_y = 0
+				elevation = 0
+				
 		else: # if killed == true
 			vel_y = 0
 			elevation = 0
@@ -119,7 +127,8 @@ func _on_sight_area_exited(area: Area2D) -> void:
 		sight = false
 
 func reset():
-	go_vector = position
+	resets = true
+	go_vector = base
 	linear_velocity = Vector2(0, 0)
 	position = base
 	vel_y = 0
@@ -146,11 +155,15 @@ func death():
 	$sprite.play("die")
 	
 	await get_tree().create_timer(hitstoptime).timeout
+	if resets == true:
+		$sprite.set_modulate(a)
+		resets = false
+		return
 	
 	$sprite.set_modulate(a)
 	
 	gl.hitstop = false
-	if gl.can_jump == true or gl.hitstopjump == true:
+	if gl.can_bounce == true or gl.can_jump == true or gl.hitstopjump == true:
 		gl.emit_signal("high_boing")
 	else:
 		gl.emit_signal("boing")
@@ -163,4 +176,6 @@ func death():
 	await $animate.animation_finished
 	visible = false
 	$animate.play("RESET")
+	if resets == true:
+		reset()
 	

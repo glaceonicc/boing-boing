@@ -11,8 +11,8 @@ var checkpointnew
 var checkpointxy
 var active
 var hitstop = false
-var can_jump # so it's called "can_jump" but it's like checking if space is pressed by the hold and bufferthings. so like.
-#use it instead of Input.is_action_just_pressed("jump").
+var can_jump # so it's called "can_jump" but it's like checking if space is pressed by the hold and bufferthings and if its touching the ground
+var can_bounce # if space is pressed or something
 var hitstopjump # for bouncing off enemies 
 var combo # combo!!!!!!!!!!!!!11
 var plus_combo

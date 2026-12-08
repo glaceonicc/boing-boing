@@ -11,16 +11,17 @@ var SPEED = 600.0 # the thing to multiply the velocity things by
 var MAXSPEED = 125.0
 var JUMP_VELOCITY = 4.0 # like how high you jump i guess??
 
-var elevation = 0.0 # simulates position.y kinda i think. like position.y is now z and this is the y instead.
-var vel_y = 0.0 # velocity.y. but like. i made it.
+var elevation := 0.0 # simulates position.y kinda i think. like position.y is now z and this is the y instead.
+var vel_y := 0.0 # velocity.y. but like. i made it.
 var ground: int # how many ground tiles are you on
 var gravity = 10 #heheha i made gravity im newton
 var bounce = false # checks if you're in a bouncer
 var spike: int # how many spike tiles are you on
-var airtime := 0.0
 var bufferingthing = false
 var boings = 0 # for floring bounce
 var groundjumpthing = true # i am going kind of insane
+var coyote = false # for coyote jump doing stupid things with the ground
+var wowa = false
 
 var flicker = true # handles the flickering of blinkblocks
 var cycle = 1 # handles spike cycle
@@ -80,6 +81,13 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if gl.pause == false:
+		groundcheck(delta)
+		jumpinput()
+		globalupdates()
+		#if coyote == true:
+			#print("coyote")
+		#if wowa == true:
+			#print("wowa")
 		if gl.hitstop == false:
 			if active == true:
 				control(delta)
@@ -102,7 +110,7 @@ func _physics_process(delta: float) -> void:
 				else:
 					$dot.visible = false
 					z_index = -10
-				if elevation <= -500:
+				if elevation <= -300:
 					die()
 				
 				move_and_slide()
@@ -120,9 +128,7 @@ func _physics_process(delta: float) -> void:
 					DisplayServer.window_set_title(levelname)
 					$timer.start()
 					move_and_slide()
-		groundcheck(delta)
-		jumpinput()
-		globalupdates()
+		
 	if gl.hitstop == true:
 		$flickertimer.paused = true
 		$spiketimer.paused = true
@@ -150,7 +156,7 @@ func control(delta):
 		velocity.y = move_toward(velocity.y, 0, 1.5 * SPEED * delta)
 
 func jumping(delta):
-	if gl.can_jump == true and ground >= 1 and elevation == 0:
+	if gl.can_jump == true and groundjumpthing == true and elevation == 0 or gl.can_jump == true and coyote == true:
 		vel_y = JUMP_VELOCITY
 	elif (-4 <= elevation and 0 >= elevation) and bounce == true:
 		vel_y = 5.0
@@ -158,15 +164,20 @@ func jumping(delta):
 		vel_y = 4.0
 	elif elevation >= 0 and elevation < 12 and boings >= 1:
 		vel_y = 2.5
-	elif ground >= 1 and elevation <= 0 and elevation > -4:
-		vel_y = 0
+	elif ground >= 1 and elevation <= 0 and elevation > -4 and vel_y <= 0.0:
+		vel_y = 0.0
 		elevation = 0.0
-		airtime = 0.0
 		gl.combo = 0
 		gl.plus_combo = 0
+		wowa = false
 	else:
 		vel_y -= gravity * delta
-		airtime += delta
+		if wowa == false:
+			print ("he")
+			$coyote.start()
+			coyote = true
+			wowa = true
+			
 
 #bufferingthing -> jump input buffer
 #can_jump ITS A LIE (its the if pressing space thing) (it should be called should_jump)
@@ -178,10 +189,18 @@ func jumpinput():
 			$inputbuffering.start()
 		if Input.is_action_pressed("jump"):
 			bufferingthing = true
-		if bufferingthing == true and groundjumpthing == true:
-			gl.can_jump = true
+			$inputbuffering.start()
+		if bufferingthing == true:
+			if groundjumpthing == true:
+				gl.can_jump = true
+				gl.can_bounce = false
+			else:
+				gl.can_bounce = true
+				gl.can_jump = false
 		else:
+			gl.can_bounce = false
 			gl.can_jump = false
+		
 	else:
 		if Input.is_action_just_pressed("jump"):
 			gl.hitstopjump = true
@@ -189,10 +208,11 @@ func jumpinput():
 func groundcheck(delta):
 	if ground >= 1:
 		groundjumpthing = true
-	elif airtime < 0.04:
-		groundjumpthing = true
 	else:
 		groundjumpthing = false
+		coyote = false
+	if elevation > 0:
+		coyote = false
 
 
 func globalupdates():
@@ -322,4 +342,10 @@ func high_boing(): #the bounce you get when jumping and killing an enemy at the 
 		gl.bepoints += gl.plus_combo * 200
 
 func _on_inputbuffering_timeout() -> void:
+	print("STOPPP")
 	bufferingthing = false
+
+
+func _on_coyote_timeout() -> void:
+	coyote = false
+	wowa = false

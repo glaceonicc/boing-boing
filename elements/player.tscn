@@ -99,6 +99,15 @@ debug_color = Color(0, 0, 0, 0.41960785)
 
 [node name="inputbuffering" type="Timer" parent="." unique_id=1386144327]
 wait_time = 0.125
+one_shot = true
+
+[node name="inputbuffering2" type="Timer" parent="." unique_id=902126736]
+wait_time = 0.125
+one_shot = true
+
+[node name="coyote" type="Timer" parent="." unique_id=336192654]
+wait_time = 0.6
+one_shot = true
 
 [connection signal="area_entered" from="g" to="." method="_on_g_area_entered"]
 [connection signal="area_exited" from="g" to="." method="_on_g_area_exited"]
@@ -108,3 +117,5 @@ wait_time = 0.125
 [connection signal="timeout" from="flickertimer" to="." method="_on_flickertimer_timeout"]
 [connection signal="timeout" from="spiketimer" to="." method="_on_spiketimer_timeout"]
 [connection signal="timeout" from="inputbuffering" to="." method="_on_inputbuffering_timeout"]
+[connection signal="timeout" from="inputbuffering2" to="." method="_on_inputbuffering_timeout"]
+[connection signal="timeout" from="coyote" to="." method="_on_coyote_timeout"]
