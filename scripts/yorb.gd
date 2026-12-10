@@ -81,6 +81,7 @@ func shoot():
 	$thethingthatshoots.rotation = get_angle_to(gl.play_pos)
 	var bullet = yorbanana.instantiate()
 	bullet.rotation = get_angle_to(gl.play_pos)
+	bullet.bullettype = "banana"
 	add_child(bullet)
 	$shootimer.start()
 

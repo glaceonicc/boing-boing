@@ -16,6 +16,11 @@ animations = [{
 "name": &"de",
 "speed": 5.0
 }, {
+"frames": [],
+"loop": 1,
+"name": &"falling",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_yhu1m")
@@ -64,7 +69,7 @@ debug_color = Color(0.83263934, 0.91502297, 1, 0.078431375)
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1926727175]
 z_index = 4
 sprite_frames = SubResource("SpriteFrames_57qmd")
-animation = &"walking"
+animation = &"falling"
 
 [node name="kill" type="Area2D" parent="." unique_id=107530660]
 

@@ -172,11 +172,11 @@ func jumping(delta):
 		wowa = false
 	else:
 		vel_y -= gravity * delta
-		if wowa == false:
-			print ("he")
-			$coyote.start()
-			coyote = true
-			wowa = true
+		#if wowa == false:
+			#print ("he")
+			#$coyote.start()
+			#coyote = true
+			#wowa = true
 			
 
 #bufferingthing -> jump input buffer
@@ -327,19 +327,21 @@ func _on_spiketimer_timeout() -> void:
 	else:
 		cycle = 1
 
-func boing(): #the bounce you get when killing an enemy
+func boing(idk): #the bounce you get when killing an enemy
 	vel_y = 2.5
 	gl.combo += 1
-	if gl.combo >= 2:
-		gl.plus_combo += 1
-		gl.bepoints += gl.plus_combo * 200
+	if idk == true:
+		if gl.combo >= 2:
+			gl.plus_combo += 1
+			gl.bepoints += gl.plus_combo * 200
 
-func high_boing(): #the bounce you get when jumping and killing an enemy at the same time
+func high_boing(idk): #the bounce you get when jumping and killing an enemy at the same time
 	vel_y = 4.0
 	gl.combo += 1
-	if gl.combo >= 2:
-		gl.plus_combo += 1
-		gl.bepoints += gl.plus_combo * 200
+	if idk == true:
+		if gl.combo >= 2:
+			gl.plus_combo += 1
+			gl.bepoints += gl.plus_combo * 200
 
 func _on_inputbuffering_timeout() -> void:
 	print("STOPPP")

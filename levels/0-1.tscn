@@ -21,6 +21,9 @@
 [ext_resource type="Texture2D" uid="uid://dcni3tathtoei" path="res://textures/text/tutorial3.png" id="19_gk552"]
 [ext_resource type="Texture2D" uid="uid://bnb5yij4by37w" path="res://textures/text/tutorial4.png" id="20_7o8iu"]
 [ext_resource type="PackedScene" uid="uid://jq4ukot7tnb3" path="res://elements/yorb.tscn" id="21_ycjoh"]
+[ext_resource type="PackedScene" uid="uid://dckh0mqvdq864" path="res://elements/xog.tscn" id="22_gk552"]
+[ext_resource type="PackedScene" uid="uid://c8l01m7d7efan" path="res://elements/plush.tscn" id="23_7o8iu"]
+[ext_resource type="PackedScene" uid="uid://dpoinql03ynmg" path="res://elements/floring.tscn" id="24_uxjk6"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_no1hg"]
 scenes/1/scene = ExtResource("2_ut8ma")
@@ -165,6 +168,29 @@ position = Vector2(-48, -1622)
 
 [node name="yorb6" parent="." unique_id=82260549 instance=ExtResource("21_ycjoh")]
 position = Vector2(46, -1634)
+
+[node name="yorb7" parent="." unique_id=1787771017 instance=ExtResource("21_ycjoh")]
+position = Vector2(-65, -6)
+
+[node name="xog" parent="." unique_id=393821628 instance=ExtResource("22_gk552")]
+position = Vector2(73, -15)
+
+[node name="xog2" parent="." unique_id=1728969379 instance=ExtResource("22_gk552")]
+position = Vector2(121, 13)
+rotation = 2.0682151
+
+[node name="xog3" parent="." unique_id=416664374 instance=ExtResource("22_gk552")]
+position = Vector2(81, 13)
+rotation = 5.0754175
+
+[node name="thewalking6" parent="." unique_id=909697884 instance=ExtResource("23_7o8iu")]
+position = Vector2(11, 44)
+collision_layer = 2
+collision_mask = 2
+
+[node name="floring" parent="." unique_id=54278333 instance=ExtResource("24_uxjk6")]
+position = Vector2(-29, 52)
+hitstoptime = 0.1
 
 [connection signal="area_entered" from="elementiles/life" to="elementiles/life" method="_on_area_entered"]
 [connection signal="area_exited" from="elementiles/life" to="elementiles/life" method="_on_area_exited"]

@@ -44,18 +44,16 @@ func _process(delta: float) -> void:
 			if inside == true: # if touching player
 				if killable == true: # script for killable
 					if gl.play_elevation > 5 and gl.play_elevation < 12 and gl.hitstop == false:
-						death()
+						death(true)
 				elif bounce == true: # bounce
 					if gl.play_elevation > 5 and gl.play_elevation < 12 and gl.hitstop == false:
-						gl.hitstop = true
-						await get_tree().create_timer(hitstoptime).timeout
-						gl.hitstop = false
+						death(false)
 						if gl.can_bounce == true or gl.hitstopjump == true:
 							
-							gl.emit_signal("high_boing")
+							gl.emit_signal("high_boing", killable)
 							gl.hitstopjump = false
 						else:
-							gl.emit_signal("boing")
+							gl.emit_signal("boing", killable)
 							
 				if 0 <= gl.play_elevation and gl.play_elevation < 5 and kill == true and elevation > -1:
 					gl.emit_signal("kill")
@@ -73,6 +71,8 @@ func _process(delta: float) -> void:
 					move = true
 				else:
 					move = false
+			else:
+				move = false
 			
 			if move == true and gl.hitstop == false:
 				if movement == "chase":
@@ -148,7 +148,7 @@ func _on_kill_area_exited(area: Area2D) -> void:
 	if area.is_in_group("collect"):
 		inside = false
 
-func death():
+func death(yes):
 	gl.hitstop = true
 	var a = $sprite.get_modulate()
 	$sprite.set_modulate(Color(100.0, 100.0, 100.0))
@@ -164,18 +164,19 @@ func death():
 	
 	gl.hitstop = false
 	if gl.can_bounce == true or gl.can_jump == true or gl.hitstopjump == true:
-		gl.emit_signal("high_boing")
+		gl.emit_signal("high_boing", killable)
 	else:
-		gl.emit_signal("boing")
+		gl.emit_signal("boing", killable)
 	
 	gl.hitstopjump = false
-	gl.epoints+= points
-	killed = true
-	$sprite.play("die")
-	$animate.play("dissapear")
-	await $animate.animation_finished
-	visible = false
-	$animate.play("RESET")
-	if resets == true:
-		reset()
+	if yes == true:
+		gl.epoints+= points
+		killed = true
+		$sprite.play("die")
+		$animate.play("dissapear")
+		await $animate.animation_finished
+		visible = false
+		$animate.play("RESET")
+		if resets == true:
+			reset()
 	

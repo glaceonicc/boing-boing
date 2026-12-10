@@ -30,14 +30,7 @@ func _process(delta: float) -> void:
 		if killed == false:
 			
 			if inside == true:
-				if gl.play_elevation > 5 and gl.play_elevation < 12 and mecha == false:
-						if gl.can_jump == true:
-							gl.emit_signal("high_boing")
-						else:
-							gl.emit_signal("boing")
-						gl.epoints+= 200
-						killed = true
-				elif 0 <= gl.play_elevation and gl.play_elevation < 5:
+				if 0 <= gl.play_elevation and gl.play_elevation < 5:
 					gl.emit_signal("kill")
 		else:
 			visible = false
@@ -61,6 +54,7 @@ func _on_kill_area_exited(area: Area2D) -> void:
 func shoot():
 	if killed == false and gl.active == true:
 		var logs = l.instantiate()
+		logs.bullettype = "log"
 		add_child(logs)
 
 func _on_timer_timeout() -> void:
