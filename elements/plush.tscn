@@ -128,7 +128,7 @@ debug_color = Color(0.83263934, 0.91502297, 1, 0.078431375)
 [node name="hitbox" type="CollisionShape2D" parent="kill" unique_id=1028904047]
 position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_57qmd")
-debug_color = Color(0.77269053, 0.15136263, 0.99999994, 0.41960785)
+debug_color = Color(0.77295625, 0.15170373, 1, 0.18100001)
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=262030626]
 position = Vector2(0, 2)

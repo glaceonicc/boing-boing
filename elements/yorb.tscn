@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jq4ukot7tnb3"]
 
 [ext_resource type="Script" uid="uid://dml163yfuh61p" path="res://scripts/enemy.gd" id="1_egwvr"]
+[ext_resource type="Script" uid="uid://cd7x5eg20mbux" path="res://scripts/yorbshoot.gd" id="2_8hacl"]
 [ext_resource type="Texture2D" uid="uid://dktf834fr3jyj" path="res://textures/enemies/yorb1.png" id="2_egwvr"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_08wq5"]
@@ -9,6 +10,12 @@ height = 220.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 54.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(10.5, 12.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(12, 15)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_57qmd"]
 animations = [{
@@ -52,12 +59,6 @@ animations = [{
 "name": &"walking",
 "speed": 5.0
 }]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
-size = Vector2(10.5, 12.75)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(12, 15)
 
 [sub_resource type="Animation" id="Animation_b5bfg"]
 length = 0.001
@@ -112,9 +113,17 @@ movement = "avoid"
 bullet = "res://elements/bullet.tscn"
 aims = true
 
-[node name="attacksight" type="Area2D" parent="." unique_id=270266816]
+[node name="shoot" type="Node2D" parent="." unique_id=1944160228]
+script = ExtResource("2_8hacl")
 
-[node name="hitbox" type="CollisionShape2D" parent="attacksight" unique_id=1223145908]
+[node name="shootimer" type="Timer" parent="shoot" unique_id=736868992]
+one_shot = true
+
+[node name="thethingthatshoots" type="Node2D" parent="shoot" unique_id=1695369384]
+
+[node name="attacksight" type="Area2D" parent="shoot" unique_id=270266816]
+
+[node name="hitbox" type="CollisionShape2D" parent="shoot/attacksight" unique_id=1223145908]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_08wq5")
 debug_color = Color(0.8666667, 0.6, 0.69803923, 0.0627451)
@@ -124,11 +133,6 @@ debug_color = Color(0.8666667, 0.6, 0.69803923, 0.0627451)
 [node name="area" type="CollisionShape2D" parent="sight" unique_id=158543438]
 shape = SubResource("CircleShape2D_g4v7s")
 debug_color = Color(0.83263934, 0.91502297, 1, 0.078431375)
-
-[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1926727175]
-z_index = 4
-sprite_frames = SubResource("SpriteFrames_57qmd")
-animation = &"charge"
 
 [node name="kill" type="Area2D" parent="." unique_id=107530660]
 
@@ -142,19 +146,19 @@ position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
-[node name="thethingthatshoots" type="Node2D" parent="." unique_id=1695369384]
-
-[node name="shootimer" type="Timer" parent="." unique_id=736868992]
-one_shot = true
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1926727175]
+z_index = 4
+sprite_frames = SubResource("SpriteFrames_57qmd")
+animation = &"charge"
 
 [node name="animate" type="AnimationPlayer" parent="." unique_id=1691577204]
 root_node = NodePath("../sprite")
 libraries/ = SubResource("AnimationLibrary_egwvr")
 
-[connection signal="area_entered" from="attacksight" to="." method="_on_attacksight_area_entered"]
-[connection signal="area_exited" from="attacksight" to="." method="_on_attacksight_area_exited"]
+[connection signal="timeout" from="shoot/shootimer" to="shoot" method="_on_shootimer_timeout"]
+[connection signal="area_entered" from="shoot/attacksight" to="shoot" method="_on_attacksight_area_entered"]
+[connection signal="area_exited" from="shoot/attacksight" to="shoot" method="_on_attacksight_area_exited"]
 [connection signal="area_entered" from="sight" to="." method="_on_sight_area_entered"]
 [connection signal="area_exited" from="sight" to="." method="_on_sight_area_exited"]
 [connection signal="area_entered" from="kill" to="." method="_on_kill_area_entered"]
 [connection signal="area_exited" from="kill" to="." method="_on_kill_area_exited"]
-[connection signal="timeout" from="shootimer" to="." method="_on_shootimer_timeout"]
