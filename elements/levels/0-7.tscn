@@ -69,6 +69,7 @@ tile_set = SubResource("TileSet_g4v7s")
 [node name="elementiles" type="TileMapLayer" parent="." unique_id=791288649]
 z_index = 3
 position = Vector2(4, 4)
+tile_map_data = PackedByteArray("AAAKAAYAAAAAAAAAAQAKAAQAAAAAAAAAAQA=")
 tile_set = SubResource("TileSet_yf5fn")
 
 [node name="Camera" parent="." unique_id=1866184742 instance=ExtResource("20_bgs40")]
@@ -144,14 +145,6 @@ position = Vector2(64, -472)
 
 [node name="sen" parent="enemies" unique_id=658732682 instance=ExtResource("26_voq2s")]
 position = Vector2(-16, -576)
-
-[node name="sen2" parent="enemies" unique_id=1363793389 instance=ExtResource("26_voq2s")]
-position = Vector2(-96, -536)
-bullet = "res://elements/thewalking.tscn"
-
-[node name="sen3" parent="enemies" unique_id=45208480 instance=ExtResource("26_voq2s")]
-position = Vector2(-96, -616)
-bullet = "res://elements/yorb.tscn"
 
 [node name="sen4" parent="enemies" unique_id=292249127 instance=ExtResource("26_voq2s")]
 position = Vector2(64, -616)

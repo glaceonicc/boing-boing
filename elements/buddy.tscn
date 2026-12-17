@@ -24,6 +24,58 @@ radius = 8.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_yhu1m"]
 radius = 7.017834
 
+[sub_resource type="Animation" id="Animation_b5bfg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_83xmm"]
+resource_name = "appear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_4r24l"]
+resource_name = "dissapear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1.8660665, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w81pg"]
+_data = {
+&"RESET": SubResource("Animation_b5bfg"),
+&"appear": SubResource("Animation_83xmm"),
+&"dissapear": SubResource("Animation_4r24l")
+}
+
 [node name="buddy" type="RigidBody2D" unique_id=1394963580 groups=["boing"]]
 z_index = 4
 collision_layer = 2
@@ -52,6 +104,10 @@ debug_color = Color(0.77269053, 0.15136263, 0.99999994, 0.41960785)
 position = Vector2(0, -0.5)
 shape = SubResource("CircleShape2D_yhu1m")
 debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="animate" type="AnimationPlayer" parent="." unique_id=1295495904]
+root_node = NodePath("../sprite")
+libraries/ = SubResource("AnimationLibrary_w81pg")
 
 [connection signal="area_entered" from="kill" to="." method="_on_kill_area_entered"]
 [connection signal="area_exited" from="kill" to="." method="_on_kill_area_exited"]

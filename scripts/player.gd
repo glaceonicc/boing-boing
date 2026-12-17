@@ -343,5 +343,4 @@ func _on_inputbuffering_timeout() -> void:
 
 
 func _on_coyote_timeout() -> void:
-	print("off")
 	coyote = false

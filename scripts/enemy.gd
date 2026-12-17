@@ -99,14 +99,15 @@ func _process(delta: float) -> void:
 				z_index = -10
 			
 			if elevation < -300:
-				gl.epoints += points
-				killed = true
-				visible = false
-				go_vector = base
-				linear_velocity = Vector2(0, 0)
-				position = base
-				vel_y = 0
-				elevation = 0
+				if killed == false and gl.active == true:
+					visible = false
+					gl.epoints += points
+					killed = true
+					go_vector = base
+					linear_velocity = Vector2(0, 0)
+					position = base
+					vel_y = 0
+					elevation = 0
 				
 		else: # if killed == true
 			vel_y = 0
@@ -118,7 +119,10 @@ func _process(delta: float) -> void:
 	else: # if gl.active == false
 		move = false
 		$sprite.play("idle")
+		vel_y = 0
+		z_index = 5
 		linear_velocity = Vector2(0, 0)
+		elevation = 0
 
 
 func _on_sight_area_entered(area: Area2D) -> void:
@@ -131,13 +135,16 @@ func _on_sight_area_exited(area: Area2D) -> void:
 
 func reset():
 	resets = true
+	$animate.stop()
 	go_vector = base
 	linear_velocity = Vector2(0, 0)
 	position = base
 	vel_y = 0
 	elevation = 0
+	z_index = 5
 	killed = false
 	deatahs = false
+	$animate.play("appear")
 	visible = true
 
 func _on_kill_area_entered(area: Area2D) -> void:
@@ -182,8 +189,7 @@ func death(yes):
 		$sprite.play("die")
 		$animate.play("dissapear")
 		await $animate.animation_finished
-		visible = false
+		if killed == true:
+			visible = false
 		$animate.play("RESET")
-		if resets == true:
-			reset()
 	

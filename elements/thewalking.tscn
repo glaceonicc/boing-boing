@@ -7,6 +7,10 @@
 atlas = ExtResource("1_t2idg")
 region = Rect2(64, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_7swbn"]
+atlas = ExtResource("1_t2idg")
+region = Rect2(64, 0, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_b5bfg"]
 atlas = ExtResource("1_t2idg")
 region = Rect2(0, 0, 16, 16)
@@ -41,7 +45,10 @@ animations = [{
 "name": &"die",
 "speed": 2.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7swbn")
+}],
 "loop": 1,
 "name": &"falling",
 "speed": 5.0
@@ -99,6 +106,21 @@ tracks/0/keys = {
 "values": [1.0]
 }
 
+[sub_resource type="Animation" id="Animation_83xmm"]
+resource_name = "appear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
 [sub_resource type="Animation" id="Animation_4r24l"]
 resource_name = "dissapear"
 tracks/0/type = "value"
@@ -114,9 +136,10 @@ tracks/0/keys = {
 "values": [1.0, 0.0]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_83xmm"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b5bfg"]
 _data = {
 &"RESET": SubResource("Animation_b5bfg"),
+&"appear": SubResource("Animation_83xmm"),
 &"dissapear": SubResource("Animation_4r24l")
 }
 
@@ -157,9 +180,9 @@ position = Vector2(0, -0.5)
 shape = SubResource("CircleShape2D_yhu1m")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
-[node name="animate" type="AnimationPlayer" parent="." unique_id=1553118378]
+[node name="animate" type="AnimationPlayer" parent="." unique_id=1001518185]
 root_node = NodePath("../sprite")
-libraries/ = SubResource("AnimationLibrary_83xmm")
+libraries/ = SubResource("AnimationLibrary_b5bfg")
 
 [connection signal="area_entered" from="sight" to="." method="_on_sight_area_entered"]
 [connection signal="area_exited" from="sight" to="." method="_on_sight_area_exited"]
