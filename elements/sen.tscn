@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jy0v6as4sodi"]
 
-[ext_resource type="Script" uid="uid://b0hfn0jxh5lwe" path="res://scripts/sen.gd" id="1_yt077"]
+[ext_resource type="Script" uid="uid://dml163yfuh61p" path="res://scripts/enemy.gd" id="1_1tn00"]
+[ext_resource type="Script" uid="uid://5tuiwgp2i1fg" path="res://scripts/senspawn.gd" id="2_n45n3"]
 [ext_resource type="Texture2D" uid="uid://dgjgub3p1h38l" path="res://textures/enemies/sen1.png" id="2_yt077"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_57qmd"]
@@ -10,7 +11,15 @@ animations = [{
 "texture": ExtResource("2_yt077")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yt077")
+}],
+"loop": 1,
+"name": &"idle",
 "speed": 5.0
 }]
 
@@ -20,19 +29,65 @@ size = Vector2(11.313711, 11.313711)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(9.899496, 9.899496)
 
+[sub_resource type="Animation" id="Animation_b5bfg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_4r24l"]
+resource_name = "dissapear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1.8660665, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1tn00"]
+_data = {
+&"RESET": SubResource("Animation_b5bfg"),
+&"dissapear": SubResource("Animation_4r24l")
+}
+
 [node name="sen" type="RigidBody2D" unique_id=1394963580]
 z_index = 4
 collision_layer = 2
 collision_mask = 2
 gravity_scale = 0.0
 lock_rotation = true
-script = ExtResource("1_yt077")
+script = ExtResource("1_1tn00")
+points = 200
+flying = true
+bounce = true
+killable = true
+kill = true
+movement = "none"
+bullet = "res://elements/spikeball.tscn"
+rotation_speed = 1.5
 
 [node name="spawn" type="Node2D" parent="." unique_id=2086520720]
+script = ExtResource("2_n45n3")
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1926727175]
 z_index = 4
 sprite_frames = SubResource("SpriteFrames_57qmd")
+animation = &"die"
 
 [node name="kill" type="Area2D" parent="." unique_id=107530660]
 
@@ -49,6 +104,10 @@ rotation = 0.7853982
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_g4v7s")
 debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="animate" type="AnimationPlayer" parent="." unique_id=689064679]
+root_node = NodePath("../sprite")
+libraries/ = SubResource("AnimationLibrary_1tn00")
 
 [connection signal="area_entered" from="kill" to="." method="_on_kill_area_entered"]
 [connection signal="area_exited" from="kill" to="." method="_on_kill_area_exited"]

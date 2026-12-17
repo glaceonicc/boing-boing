@@ -51,7 +51,7 @@ movement = "none"
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1926727175]
 z_index = 4
 sprite_frames = SubResource("SpriteFrames_57qmd")
-animation = &"idle"
+animation = &"die"
 
 [node name="kill" type="Area2D" parent="." unique_id=107530660]
 

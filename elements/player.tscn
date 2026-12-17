@@ -106,7 +106,7 @@ wait_time = 0.125
 one_shot = true
 
 [node name="coyote" type="Timer" parent="." unique_id=336192654]
-wait_time = 0.6
+wait_time = 0.04
 one_shot = true
 
 [connection signal="area_entered" from="g" to="." method="_on_g_area_entered"]

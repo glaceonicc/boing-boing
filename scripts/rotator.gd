@@ -1,7 +1,8 @@
 extends Node2D
 
-@export var speed: int
-@export var direction: int
+@export var speed: float
+@export var direction: float
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -10,4 +11,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	rotation += speed * delta * direction
+	if gl.hitstop == false:
+		rotation += float(speed * delta * direction)

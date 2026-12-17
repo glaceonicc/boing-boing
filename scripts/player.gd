@@ -20,8 +20,8 @@ var spike: int # how many spike tiles are you on
 var bufferingthing = false
 var boings = 0 # for floring bounce
 var groundjumpthing = true # i am going kind of insane
-var coyote = false # for coyote jump doing stupid things with the ground
-var wowa = false
+var coyote = false # coyote jump
+var wowa = false # coyote jump 2
 
 var flicker = true # handles the flickering of blinkblocks
 var cycle = 1 # handles spike cycle
@@ -81,13 +81,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if gl.pause == false:
-		groundcheck(delta)
+		groundcheck()
 		jumpinput()
 		globalupdates()
-		#if coyote == true:
-			#print("coyote")
-		#if wowa == true:
-			#print("wowa")
 		if gl.hitstop == false:
 			if active == true:
 				control(delta)
@@ -156,8 +152,9 @@ func control(delta):
 		velocity.y = move_toward(velocity.y, 0, 1.5 * SPEED * delta)
 
 func jumping(delta):
-	if gl.can_jump == true and groundjumpthing == true and elevation == 0 or gl.can_jump == true and coyote == true:
+	if gl.can_jump == true and groundjumpthing == true and elevation == 0 or gl.can_bounce == true and coyote == true:
 		vel_y = JUMP_VELOCITY
+		coyote = false
 	elif (-4 <= elevation and 0 >= elevation) and bounce == true:
 		vel_y = 5.0
 	elif (0 <= elevation and elevation <= 12) and boings >= 1 and gl.can_jump == true:
@@ -172,11 +169,6 @@ func jumping(delta):
 		wowa = false
 	else:
 		vel_y -= gravity * delta
-		#if wowa == false:
-			#print ("he")
-			#$coyote.start()
-			#coyote = true
-			#wowa = true
 			
 
 #bufferingthing -> jump input buffer
@@ -205,12 +197,15 @@ func jumpinput():
 		if Input.is_action_just_pressed("jump"):
 			gl.hitstopjump = true
 
-func groundcheck(delta):
+func groundcheck():
 	if ground >= 1:
 		groundjumpthing = true
 	else:
 		groundjumpthing = false
-		coyote = false
+		if coyote == false and wowa == false:
+			coyote = true
+			wowa = true
+			$coyote.start()
 	if elevation > 0:
 		coyote = false
 
@@ -344,10 +339,9 @@ func high_boing(idk): #the bounce you get when jumping and killing an enemy at t
 			gl.bepoints += gl.plus_combo * 200
 
 func _on_inputbuffering_timeout() -> void:
-	print("STOPPP")
 	bufferingthing = false
 
 
 func _on_coyote_timeout() -> void:
+	print("off")
 	coyote = false
-	wowa = false

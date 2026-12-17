@@ -9,6 +9,7 @@ var inside = false
 var killed = false
 var move = false
 var resets = false
+var deatahs = false
 
 var vel_y = 0
 var gravity = 10
@@ -27,9 +28,11 @@ var elevation = 0
 @export var bullet: String # yorb, sen thing, xog
 @export var enemycode: String #sen, xos, xor 
 @export var aims: bool #if aims (for yorb/xog)
-@export var rotation_range: int # sen's range
-@export var rotation_speed = 2.5 #sen
+@export var rotation_range = 2.0 # sen's range
+@export var rotation_speed = 2.5 #sen bullet rotation speed
 @export var rotation_direction = 1 # right -1 left (sen)
+@export var bullet_count = 3
+
 
 
 func _ready() -> void:
@@ -134,6 +137,7 @@ func reset():
 	vel_y = 0
 	elevation = 0
 	killed = false
+	deatahs = false
 	visible = true
 
 func _on_kill_area_entered(area: Area2D) -> void:
@@ -149,6 +153,7 @@ func _on_kill_area_exited(area: Area2D) -> void:
 		inside = false
 
 func death(yes):
+	deatahs = true
 	gl.hitstop = true
 	var a = $sprite.get_modulate()
 	$sprite.set_modulate(Color(100.0, 100.0, 100.0))
@@ -158,6 +163,7 @@ func death(yes):
 	if resets == true:
 		$sprite.set_modulate(a)
 		resets = false
+		deatahs = false
 		return
 	
 	$sprite.set_modulate(a)
@@ -169,6 +175,7 @@ func death(yes):
 		gl.emit_signal("boing", killable)
 	
 	gl.hitstopjump = false
+	deatahs = false
 	if yes == true:
 		gl.epoints+= points
 		killed = true

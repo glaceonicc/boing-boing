@@ -10,11 +10,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if gl.play_elevation < 15 and inside == true and gl.play_elevation >= 0 and collected == false:
 		if type == 1:
-			gl.cpoints += 100
+			gl.cpoints += 10
 		if type == 2:
-			gl.cpoints += 500
+			gl.cpoints += 50
 		if type == 3:
-			gl.cpoints += 1000
+			gl.cpoints += 100
 		if type == 4:
 			gl.star1 = true
 			gl.spoints += 1000

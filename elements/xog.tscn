@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dckh0mqvdq864"]
 
 [ext_resource type="Script" uid="uid://7n0ogdg47eef" path="res://scripts/xog.gd" id="1_e8d1l"]
-[ext_resource type="Texture2D" uid="uid://cq0xdu3aolyx" path="res://textures/enemies/xog.png" id="2_e8d1l"]
+[ext_resource type="Texture2D" uid="uid://2ecymaufk1d" path="res://textures/enemies/mechaxog.png" id="2_e8d1l"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pxj00"]
 atlas = ExtResource("2_e8d1l")
@@ -48,7 +48,7 @@ script = ExtResource("1_e8d1l")
 z_index = 4
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_57qmd")
-animation = &"open"
+animation = &"closed"
 
 [node name="kill" type="Area2D" parent="." unique_id=107530660]
 

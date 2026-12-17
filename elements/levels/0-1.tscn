@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://dckh0mqvdq864" path="res://elements/xog.tscn" id="22_gk552"]
 [ext_resource type="PackedScene" uid="uid://c8l01m7d7efan" path="res://elements/plush.tscn" id="23_7o8iu"]
 [ext_resource type="PackedScene" uid="uid://dpoinql03ynmg" path="res://elements/floring.tscn" id="24_uxjk6"]
+[ext_resource type="PackedScene" uid="uid://jy0v6as4sodi" path="res://elements/sen.tscn" id="25_pui0l"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_no1hg"]
 scenes/1/scene = ExtResource("2_ut8ma")
@@ -190,7 +191,9 @@ collision_mask = 2
 
 [node name="floring" parent="." unique_id=54278333 instance=ExtResource("24_uxjk6")]
 position = Vector2(-29, 52)
-hitstoptime = 0.1
+
+[node name="sen" parent="." unique_id=1928693787 instance=ExtResource("25_pui0l")]
+position = Vector2(42, -5)
 
 [connection signal="area_entered" from="elementiles/life" to="elementiles/life" method="_on_area_entered"]
 [connection signal="area_exited" from="elementiles/life" to="elementiles/life" method="_on_area_exited"]

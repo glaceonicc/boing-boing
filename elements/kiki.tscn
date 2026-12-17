@@ -47,7 +47,7 @@ animation = &"shiny"
 frame_progress = 0.57038385
 script = ExtResource("3_5gyt3")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1878081723 groups=["kill"]]
+[node name="kill" type="Area2D" parent="." unique_id=1878081723 groups=["kill"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=790519741]
+[node name="hitbox" type="CollisionShape2D" parent="kill" unique_id=790519741]
 shape = SubResource("CircleShape2D_g4v7s")

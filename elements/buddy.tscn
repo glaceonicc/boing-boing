@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cajju3dwy8cum"]
 
-[ext_resource type="Script" uid="uid://c3q3tqnbsuoh" path="res://scripts/buddy.gd" id="1_w81pg"]
+[ext_resource type="Script" uid="uid://dml163yfuh61p" path="res://scripts/enemy.gd" id="1_w81pg"]
 [ext_resource type="Texture2D" uid="uid://br8ykb2dr46qh" path="res://textures/worldmap/floring.png" id="2_f2ein"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w81pg"]
@@ -31,6 +31,11 @@ collision_mask = 2
 gravity_scale = 0.0
 lock_rotation = true
 script = ExtResource("1_w81pg")
+speed = 5000
+hitstoptime = 0.0
+flying = true
+bounce = true
+movement = "chase"
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1926727175]
 z_index = 4
