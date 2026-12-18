@@ -105,7 +105,7 @@ position = Vector2(0, -0.5)
 shape = SubResource("CircleShape2D_yhu1m")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
-[node name="animate" type="AnimationPlayer" parent="." unique_id=1295495904]
+[node name="animate" type="AnimationPlayer" parent="." unique_id=31931272]
 root_node = NodePath("../sprite")
 libraries/ = SubResource("AnimationLibrary_w81pg")
 
