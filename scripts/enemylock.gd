@@ -22,5 +22,4 @@ func _process(delta: float) -> void:
 
 func addID():
 	if ! gl.enemylockkills.has(ID):
-		print("wow")
 		gl.enemylockkills[ID] = {"enemycount" = 0, "enemykilled" = 0}

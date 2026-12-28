@@ -3,15 +3,16 @@
 [ext_resource type="Script" uid="uid://bdy4k3x8vm64d" path="res://scripts/bullet.gd" id="1_0tiew"]
 [ext_resource type="Texture2D" uid="uid://nbodf63boguu" path="res://textures/enemies/yorbanana.png" id="2_uayi2"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(6, 14)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0tiew"]
+radius = 2.5
+height = 12.0
 
-[node name="bullet" type="Area2D" unique_id=178221536 groups=["spike"]]
+[node name="bullet" type="Area2D" unique_id=178221536 groups=["bullet", "spike"]]
 script = ExtResource("1_0tiew")
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=303977938]
-position = Vector2(-1, 0)
-shape = SubResource("RectangleShape2D_g4v7s")
+position = Vector2(-0.5, 0)
+shape = SubResource("CapsuleShape2D_0tiew")
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=471161174]
 texture = ExtResource("2_uayi2")

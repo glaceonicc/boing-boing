@@ -46,6 +46,7 @@ win="level complete!"
 leaf=""
 wall="wall"
 boing="floring"
+bullet=""
 
 [input]
 

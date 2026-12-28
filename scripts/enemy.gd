@@ -166,7 +166,8 @@ func _on_kill_area_exited(area: Area2D) -> void:
 func death(yes):
 	deatahs = true
 	gl.hitstop = true
-	gl.enemylockkills.get(lockID)["enemykilled"] += 1
+	if lockID != 0:
+		gl.enemylockkills.get(lockID)["enemykilled"] += 1
 	var a = $sprite.get_modulate()
 	$sprite.set_modulate(Color(100.0, 100.0, 100.0))
 	$sprite.play("die")
