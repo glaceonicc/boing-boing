@@ -34,7 +34,9 @@ var active = false # if you started playing (press space to start)
 @export var startpos_x = 0
 @export var startpos_y = 64
 @export var max_y = -10000
-@export var time = 500
+@export var time1 = 0 # slowest
+@export var time2 = 0
+@export var time3 = 0 # fastest
 @export var BPM = 200
 
 @export var levelname: String
@@ -45,14 +47,20 @@ var active = false # if you started playing (press space to start)
 @export var flowerbar3: int
 @export var chromabar: int
 
+#
+@export var collectablecount: int
+@export var killcount: int
+
+
 func _ready() -> void:
 	position.x = startpos_x
 	position.y = startpos_y
 	checkpoint_x = startpos_x
 	checkpoint_y = startpos_y
 	gl.checkpointnew = false
-	gl.time = time
-	gl.lvltime = time
+	gl.t1 = time1
+	gl.t2 = time2
+	gl.t3 = time3
 	gl.max_y = max_y
 	gl.BPM = BPM
 	gl.points = 0
@@ -63,6 +71,9 @@ func _ready() -> void:
 	gl.a2 = flowerbar2
 	gl.a3 = flowerbar3
 	gl.a4 = chromabar
+	
+	gl.cc = collectablecount
+	gl.kc = killcount
 	
 	if tracks.current_world_scene == "":
 		gl.testing = true
@@ -76,6 +87,8 @@ func _ready() -> void:
 	
 	$sprite.play("sprout")
 	$shadow.visible = false
+	$timer.paused = true
+	$timer.start()
 	DisplayServer.window_set_title("PRESS SPACE TO START")
 	
 
@@ -88,7 +101,7 @@ func _physics_process(delta: float) -> void:
 			if active == true:
 				control(delta)
 				jumping(delta)
-				
+				$timer.paused = false
 				if elevation == 0 and spike >= 1:
 					die()
 				
@@ -112,6 +125,7 @@ func _physics_process(delta: float) -> void:
 				move_and_slide()
 			
 			else:
+				$timer.paused = true
 				z_index = 6
 				$shadow.visible = false
 				$dot.visible = false
@@ -122,7 +136,6 @@ func _physics_process(delta: float) -> void:
 					$dot.visible = true
 					$shadow.visible = true
 					DisplayServer.window_set_title(levelname)
-					$timer.start()
 					move_and_slide()
 		
 	if gl.hitstop == true:
@@ -156,7 +169,7 @@ func jumping(delta):
 		vel_y = JUMP_VELOCITY
 		coyote = false
 	elif (-4 <= elevation and 0 >= elevation) and bounce == true:
-		vel_y = 5.0
+		vel_y = 4.0
 	elif (0 <= elevation and elevation <= 12) and boings >= 1 and gl.can_jump == true:
 		vel_y = 4.0
 	elif elevation >= 0 and elevation < 12 and boings >= 1:
@@ -214,6 +227,7 @@ func globalupdates():
 	gl.play_x = position.x
 	gl.play_y = position.y
 	gl.play_pos = position
+	gl.aim = position
 	gl.play_elevation = elevation
 	gl.colorflicker = flicker
 	gl.spikecycle = cycle
@@ -230,6 +244,7 @@ func _on_g_area_entered(area: Area2D) -> void:
 	if area.is_in_group("bouncer"):
 		bounce = true
 	if area.is_in_group("win"):
+		$timer.stop()
 		gl.emit_signal("win")
 
 
@@ -241,8 +256,7 @@ func _on_g_area_exited(area: Area2D) -> void:
 
 
 func _on_timer_timeout() -> void:
-	pass
-
+	gl.time += 1
 
 func _on_death_area_entered(area: Area2D) -> void:
 	if area.is_in_group("spike"):
@@ -261,7 +275,10 @@ func _on_death_area_exited(area: Area2D) -> void:
 
 func die():
 	if gl.pause == false:
-		$timer.stop()
+		gl.hitstop = false
+		gl.deathcount += 1
+		gl.snakykilled.clear()
+		gl.snakyopen.clear()
 		respawn()
 
 func respawn():
@@ -271,12 +288,13 @@ func respawn():
 		gl.star1 = false
 		gl.star2 = false
 		gl.star3 = false
-		gl.time = time
 		gl.epoints = 0
 		gl.bepoints = 0 
 		gl.cpoints = 0 
 		gl.bcpoints = 0 
 		gl.spoints = 0
+		gl.ccc = 0
+		gl.kcc = 0
 	else: # respawning from checkpoint
 		position = gl.checkpointxy
 		
@@ -286,10 +304,12 @@ func respawn():
 		gl.bcpoints = gl.Cbcpoints 
 		gl.spoints = gl.Cspoints
 		
+		gl.ccc = gl.Cccc
+		gl.kcc = gl.Ckcc
+		
 		gl.star1 = gl.Cstar1
 		gl.star2 = gl.Cstar2
 		gl.star3 = gl.Cstar3
-		gl.time = time
 	gl.emit_signal("die")
 	active = false
 	elevation = 0

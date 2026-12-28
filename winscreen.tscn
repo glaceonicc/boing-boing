@@ -15,7 +15,7 @@
 font_size = 13
 
 [sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
-font_size = 10
+font_size = 8
 
 [sub_resource type="LabelSettings" id="LabelSettings_57qmd"]
 font_size = 7
@@ -93,89 +93,116 @@ texture = ExtResource("2_ehxyi")
 [node name="complete" type="Label" parent="." unique_id=1714942375]
 process_mode = 3
 offset_left = 72.0
-offset_top = 3.0
+offset_top = -1.0
 offset_right = 218.0
-offset_bottom = 26.0
+offset_bottom = 22.0
 text = "LEVEL COMPLETE!!!"
 
 [node name="levelname" type="Label" parent="." unique_id=1366475223]
 process_mode = 3
-offset_left = 102.0
-offset_top = 27.0
-offset_right = 193.0
-offset_bottom = 50.0
+offset_left = 2.0
+offset_top = 19.0
+offset_right = 93.0
+offset_bottom = 42.0
 text = "0-0: levelname"
 label_settings = SubResource("LabelSettings_g4v7s")
 
 [node name="c" type="Label" parent="." unique_id=1423144056]
 process_mode = 3
-offset_left = 10.0
-offset_top = 48.0
-offset_right = 175.0
-offset_bottom = 62.0
-text = "collectable points:"
+offset_left = 1.0
+offset_top = 41.0
+offset_right = 166.0
+offset_bottom = 55.0
+text = "collectables:"
 label_settings = SubResource("LabelSettings_yf5fn")
 
 [node name="cbonus" type="Label" parent="." unique_id=608823688]
 process_mode = 3
-offset_left = 10.0
-offset_top = 61.0
-offset_right = 175.0
-offset_bottom = 72.0
+offset_left = 2.0
+offset_top = 53.0
+offset_right = 167.0
+offset_bottom = 64.0
 text = "bonus:"
 label_settings = SubResource("LabelSettings_57qmd")
 
 [node name="e" type="Label" parent="." unique_id=500384648]
 process_mode = 3
-offset_left = 10.0
-offset_top = 70.0
-offset_right = 175.0
-offset_bottom = 84.0
-text = "kill points:"
+offset_left = 1.0
+offset_top = 64.0
+offset_right = 166.0
+offset_bottom = 78.0
+text = "enemies defeated:"
 label_settings = SubResource("LabelSettings_yf5fn")
 
 [node name="ebonus" type="Label" parent="." unique_id=1039251833]
 process_mode = 3
-offset_left = 10.0
-offset_top = 84.0
-offset_right = 175.0
-offset_bottom = 95.0
-text = "bonus:"
+offset_left = 2.0
+offset_top = 76.0
+offset_right = 167.0
+offset_bottom = 87.0
+text = "combo bonus:"
 label_settings = SubResource("LabelSettings_57qmd")
-
-[node name="t" type="Label" parent="." unique_id=1504241553]
-process_mode = 3
-offset_left = 10.0
-offset_top = 93.0
-offset_right = 175.0
-offset_bottom = 107.0
-text = "hearts bonus:"
-label_settings = SubResource("LabelSettings_yf5fn")
 
 [node name="star" type="Label" parent="." unique_id=348949407]
 process_mode = 3
-offset_left = 83.0
-offset_top = 110.0
-offset_right = 129.0
-offset_bottom = 124.0
+offset_left = 69.0
+offset_top = 90.0
+offset_right = 115.0
+offset_bottom = 104.0
 text = "+"
 label_settings = SubResource("LabelSettings_yf5fn")
 
+[node name="tbonus" type="Label" parent="." unique_id=1470869353]
+process_mode = 3
+offset_left = 2.0
+offset_top = 105.0
+offset_right = 60.0
+offset_bottom = 119.0
+text = "time:"
+label_settings = SubResource("LabelSettings_yf5fn")
+
+[node name="tmult" type="Label" parent="." unique_id=297601595]
+process_mode = 3
+offset_left = 2.0
+offset_top = 113.0
+offset_right = 167.0
+offset_bottom = 124.0
+text = "point multiplier:"
+label_settings = SubResource("LabelSettings_57qmd")
+
+[node name="dbonus" type="Label" parent="." unique_id=1181628729]
+process_mode = 3
+offset_left = 3.0
+offset_top = 119.0
+offset_right = 77.0
+offset_bottom = 133.0
+text = "deaths:"
+label_settings = SubResource("LabelSettings_yf5fn")
+
+[node name="dmult" type="Label" parent="." unique_id=591354695]
+process_mode = 3
+offset_left = 3.0
+offset_top = 127.0
+offset_right = 168.0
+offset_bottom = 138.0
+text = "point multiplier:"
+label_settings = SubResource("LabelSettings_57qmd")
+
 [node name="star1" type="AnimatedSprite2D" parent="." unique_id=2040496012]
 process_mode = 3
-position = Vector2(19, 117)
+position = Vector2(10, 96)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"yes"
 
 [node name="star2" type="AnimatedSprite2D" parent="." unique_id=1852684831]
 process_mode = 3
-position = Vector2(47, 117)
+position = Vector2(32, 96)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"yes"
 
 [node name="star3" type="AnimatedSprite2D" parent="." unique_id=369375639]
 process_mode = 3
-position = Vector2(73, 117)
+position = Vector2(54, 97)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"yes"
 
@@ -195,19 +222,19 @@ texture = ExtResource("7_5ak8q")
 
 [node name="total" type="Label" parent="." unique_id=1070499307]
 process_mode = 3
-offset_left = 70.0
-offset_top = 125.0
-offset_right = 184.0
-offset_bottom = 139.0
+offset_left = 2.0
+offset_top = 140.0
+offset_right = 116.0
+offset_bottom = 154.0
 text = "total score:"
 label_settings = SubResource("LabelSettings_yf5fn")
 
 [node name="pressspace" type="Label" parent="." unique_id=100159763]
 process_mode = 3
 offset_left = 89.0
-offset_top = 142.0
+offset_top = 146.0
 offset_right = 208.0
-offset_bottom = 156.0
+offset_bottom = 160.0
 text = "press space to continue"
 label_settings = SubResource("LabelSettings_yf5fn")
 

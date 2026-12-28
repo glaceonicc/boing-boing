@@ -23,6 +23,7 @@ var elevation = 0
 @export var bounce: bool # if you can bounce from it
 @export var killable: bool # killable
 @export var kill: bool # if kills you
+@export var gateID: int # assigning it to enemy gate!
 
 @export var movement: String # chase, avoid, none
 @export var bullet: String # yorb, sen thing, xog
@@ -102,6 +103,7 @@ func _process(delta: float) -> void:
 				if killed == false and gl.active == true:
 					visible = false
 					gl.epoints += points
+					gl.kcc += 1
 					killed = true
 					go_vector = base
 					linear_velocity = Vector2(0, 0)
@@ -185,6 +187,7 @@ func death(yes):
 	deatahs = false
 	if yes == true:
 		gl.epoints+= points
+		gl.kcc += 1
 		killed = true
 		$sprite.play("die")
 		$animate.play("dissapear")

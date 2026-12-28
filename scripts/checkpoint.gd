@@ -24,5 +24,8 @@ func _on_area_entered(area: Area2D) -> void:
 			gl.Cbcpoints = gl.bcpoints 
 			gl.Cspoints = gl.spoints
 			
+			gl.Cccc = gl.ccc
+			gl.Ckcc = gl.kcc
+			
 			gl.Cbegone += gl.begone
 			gl.begone.clear()

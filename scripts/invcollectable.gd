@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var type: int
+@export var type = 1
 var inside = false
 var revealed = false
 var collected = false
@@ -12,32 +12,27 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if gl.play_elevation < 15 and inside == true and gl.play_elevation >= 0 and collected == false and revealed == true:
 		if type == 1:
-			gl.points += 100
+			gl.cpoints += 10
+			gl.ccc += 1
 		if type == 2:
-			if gl.hearts < 3:
-				gl.hearts += 1
-				gl.points += 100
-			else:
-				gl.points += 1000
+			gl.cpoints += 50
+			gl.ccc += 1
 		if type == 3:
-			gl.lives += 1
-			gl.points += 1000
+			gl.cpoints += 100
+			gl.ccc += 1
 		if type == 4:
 			gl.star1 = true
-			gl.points += 1000
+			gl.spoints += 1000
 		if type == 5:
 			gl.star2 = true
-			gl.points += 1000
+			gl.spoints += 1000
 		if type == 6:
 			gl.star3 = true
-			gl.points += 1000
+			gl.spoints += 1000
 		if type == 7:
 			gl.time += 10
 		collected = true
-		if not type == 3:
-			gl.begone.append(name)
-		else:
-			gl.Cbegone.append(name)
+		gl.begone.append(name)
 	elif collected == true:
 		visible = false
 

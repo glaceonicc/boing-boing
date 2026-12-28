@@ -11,26 +11,26 @@ func _process(delta: float) -> void:
 	if gl.play_elevation < 15 and inside == true and gl.play_elevation >= 0 and collected == false:
 		if type == 1:
 			gl.cpoints += 10
+			gl.ccc += 1
 		if type == 2:
 			gl.cpoints += 50
+			gl.ccc += 1
 		if type == 3:
 			gl.cpoints += 100
+			gl.ccc += 1
 		if type == 4:
 			gl.star1 = true
-			gl.spoints += 1000
+			gl.spoints += 250
 		if type == 5:
 			gl.star2 = true
-			gl.spoints += 1000
+			gl.spoints += 250
 		if type == 6:
 			gl.star3 = true
-			gl.spoints += 1000
+			gl.spoints += 250
 		if type == 7:
 			gl.time += 10
 		collected = true
-		if not type == 3:
-			gl.begone.append(name)
-		else:
-			gl.Cbegone.append(name)
+		gl.begone.append(name)
 	elif collected == true:
 		visible = false
 

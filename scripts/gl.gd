@@ -6,6 +6,7 @@ extends Node
 var play_x
 var play_y
 var play_pos
+var aim
 var play_elevation
 var checkpointnew
 var checkpointxy
@@ -18,7 +19,7 @@ var combo # combo!!!!!!!!!!!!!11
 var plus_combo
 
 #level dynamic stuff
-var time
+var time = 0
 var star1 = false
 var star2 = false
 var star3 = false
@@ -32,12 +33,26 @@ var bcpoints = 0 # points gained from hearts on max health
 var spoints = 0 # points gained from stars
 var tpoints = 0 # points from time left
 
+var cc = 0
+var ccc = 0
+var kc = 0
+var kcc = 0
+
+var t1 = 0
+var t2 = 0
+var t3 = 0
+
+var deathcount = 0
+
 var colorflicker
 var spikecycle
 var begone = [] # collected coins, defeated enemies
 var pause = false
 var temporarymax_y: float
 var cameraystop = false
+
+var snakykilled = [] #snakys killed (by ID)
+var snakyopen = []
 
 var a1 = 0 # the flowerbar and chromabar variables
 var a2 = 0
@@ -54,6 +69,9 @@ var Cbepoints = 0
 var Ccpoints = 0 
 var Cbcpoints = 0 
 var Cspoints = 0
+
+var Cccc = 0
+var Ckcc = 0
 
 var Cbegone = [] # collected coins, defeated emenies (saved in checkpoint edition)
 
