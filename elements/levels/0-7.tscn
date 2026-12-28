@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://jq4ukot7tnb3" path="res://elements/yorb.tscn" id="25_rkxrw"]
 [ext_resource type="PackedScene" uid="uid://jy0v6as4sodi" path="res://elements/sen.tscn" id="26_voq2s"]
 [ext_resource type="PackedScene" uid="uid://cun1w8353ayu5" path="res://elements/kiki.tscn" id="28_voq2s"]
+[ext_resource type="PackedScene" uid="uid://emtkutmiur5i" path="res://elements/enemylock.tscn" id="29_nvlvw"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_no1hg"]
 scenes/1/scene = ExtResource("2_litdv")
@@ -81,25 +82,39 @@ startpos_y = 61
 max_y = -4000
 levelname = "❀ enemytests ♫ ~ none     "
 
+[node name="lock" parent="." unique_id=1714314068 instance=ExtResource("29_nvlvw")]
+position = Vector2(120, -56)
+ID = 1
+
+[node name="lock2" parent="." unique_id=1152715400 instance=ExtResource("29_nvlvw")]
+position = Vector2(136, -56)
+ID = 1
+
 [node name="enemies" type="Node" parent="." unique_id=599362528]
 
 [node name="thewalking" parent="enemies" unique_id=1394963580 instance=ExtResource("22_b0kvt")]
 position = Vector2(-96, 40)
+lockID = 1
 
 [node name="thewalking2" parent="enemies" unique_id=2028542568 instance=ExtResource("22_b0kvt")]
 position = Vector2(-96, -40)
+lockID = 1
 
 [node name="thewalking3" parent="enemies" unique_id=75709946 instance=ExtResource("22_b0kvt")]
 position = Vector2(-96, 0)
+lockID = 1
 
 [node name="thewalking4" parent="enemies" unique_id=927937432 instance=ExtResource("22_b0kvt")]
 position = Vector2(64, -40)
+lockID = 1
 
 [node name="thewalking5" parent="enemies" unique_id=1747094322 instance=ExtResource("22_b0kvt")]
 position = Vector2(64, 0)
+lockID = 1
 
 [node name="thewalking6" parent="enemies" unique_id=1017077028 instance=ExtResource("22_b0kvt")]
 position = Vector2(64, 48)
+lockID = 1
 
 [node name="leaf" parent="enemies" unique_id=557602772 instance=ExtResource("23_1br1x")]
 position = Vector2(-96, -184)
@@ -161,35 +176,35 @@ position = Vector2(-104, -680)
 [node name="elements" type="Node" parent="." unique_id=424604090]
 
 [node name="maxcameraYtrigger" parent="elements" unique_id=333483861 instance=ExtResource("23_litdv")]
-position = Vector2(-16, 9.536743e-07)
-scale = Vector2(12.536, 7.514)
+position = Vector2(0, -5.505)
+scale = Vector2(14.456, 6.024)
 
 [node name="maxcameraYtrigger2" parent="elements" unique_id=375460866 instance=ExtResource("23_litdv")]
-position = Vector2(-24, -144)
-scale = Vector2(12.536, 7.514)
+position = Vector2(0, -144)
+scale = Vector2(14.456, 6.464)
 Y = -144.0
 
 [node name="maxcameraYtrigger3" parent="elements" unique_id=1727455054 instance=ExtResource("23_litdv")]
-position = Vector2(-16, -288)
-scale = Vector2(12.536, 7.514)
+position = Vector2(0, -288)
+scale = Vector2(14.456, 6.464)
 Y = -288.0
 
 [node name="maxcameraYtrigger4" parent="elements" unique_id=229447509 instance=ExtResource("23_litdv")]
-position = Vector2(-16, -432)
-scale = Vector2(12.536, 7.514)
+position = Vector2(0, -432)
+scale = Vector2(14.456, 6.464)
 Y = -432.0
 
 [node name="maxcameraYtrigger5" parent="elements" unique_id=296243617 instance=ExtResource("23_litdv")]
-position = Vector2(-16, -576)
-scale = Vector2(12.536, 7.514)
+position = Vector2(0, -576)
+scale = Vector2(14.456, 6.464)
 Y = -576.0
 
 [node name="maxcameraYtrigger6" parent="elements" unique_id=307893457 instance=ExtResource("23_litdv")]
-position = Vector2(-16, -720)
-scale = Vector2(12.536, 7.514)
+position = Vector2(0, -720)
+scale = Vector2(14.456, 6.464)
 Y = -720.0
 
 [node name="maxcameraYtrigger7" parent="elements" unique_id=154777666 instance=ExtResource("23_litdv")]
-position = Vector2(-16, -864)
-scale = Vector2(12.536, 7.514)
+position = Vector2(0, -864)
+scale = Vector2(14.456, 6.464)
 Y = -864.0

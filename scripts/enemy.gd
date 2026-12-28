@@ -23,7 +23,7 @@ var elevation = 0
 @export var bounce: bool # if you can bounce from it
 @export var killable: bool # killable
 @export var kill: bool # if kills you
-@export var gateID: int # assigning it to enemy gate!
+@export var lockID: int # assigning it to enemy lock!
 
 @export var movement: String # chase, avoid, none
 @export var bullet: String # yorb, sen thing, xog
@@ -37,6 +37,8 @@ var elevation = 0
 
 
 func _ready() -> void:
+	if lockID != 0:
+		gl.enemylockkills.get(lockID)["enemycount"] += 1
 	$sprite.play("idle")
 	gl.connect("die", reset)
 	base = position
@@ -164,6 +166,7 @@ func _on_kill_area_exited(area: Area2D) -> void:
 func death(yes):
 	deatahs = true
 	gl.hitstop = true
+	gl.enemylockkills.get(lockID)["enemykilled"] += 1
 	var a = $sprite.get_modulate()
 	$sprite.set_modulate(Color(100.0, 100.0, 100.0))
 	$sprite.play("die")

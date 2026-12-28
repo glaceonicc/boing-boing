@@ -33,26 +33,27 @@ var bcpoints = 0 # points gained from hearts on max health
 var spoints = 0 # points gained from stars
 var tpoints = 0 # points from time left
 
-var cc = 0
+var cc = 0 # amount of collectables collected
 var ccc = 0
-var kc = 0
+var kc = 0 # amount of enemies killed
 var kcc = 0
 
-var t1 = 0
+var t1 = 0 # level completion times (for time multiplier)
 var t2 = 0
 var t3 = 0
 
 var deathcount = 0
 
-var colorflicker
-var spikecycle
+var colorflicker # blink block flicker
+var spikecycle # cycle spike cycle
 var begone = [] # collected coins, defeated enemies
-var pause = false
-var temporarymax_y: float
-var cameraystop = false
+var pause = false # i dont remember whats this for
+var temporarymax_y: float # max camera y trigger
+var cameraystop = false # if camera y movement is stopped
 
 var snakykilled = [] #snakys killed (by ID)
-var snakyopen = []
+var snakyopen = [] #snakys open (by ID)
+var enemylockkills= {} #enemies killed collection
 
 var a1 = 0 # the flowerbar and chromabar variables
 var a2 = 0
@@ -89,16 +90,17 @@ var goldenflowerlist = []
 var chromaflowerlist = []
 
 # playtesting stuff
-var testing = false
+var testing = false # makes tha player start at its node x & y instead of the ones set in @exports
 
 
 # signals (why are they yellow bruh)
 signal die
 signal kill
-signal boing
-signal high_boing 
-signal win
+signal boing # heh... like... the name of the game... boing boing... haha...
+signal high_boing # boing boing, but everyone is HIGH!!!!!!!!!!!!
+signal win # W
 
+# do i even need these? i dont remembers
 func hitstops(tims):
 	pass
 

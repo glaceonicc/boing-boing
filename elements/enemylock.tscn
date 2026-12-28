@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://emtkutmiur5i"]
+
+[ext_resource type="Texture2D" uid="uid://bitrpqpa1jdo0" path="res://textures/tiles/enemylock.png" id="1_24bql"]
+[ext_resource type="Script" uid="uid://ksjowuxsy166" path="res://scripts/enemylock.gd" id="1_unoey"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_unoey"]
+atlas = ExtResource("1_24bql")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2meq2"]
+atlas = ExtResource("1_24bql")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3si5t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_unoey")
+}],
+"loop": 1,
+"name": &"lock",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2meq2")
+}],
+"loop": 0,
+"name": &"unlock",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(16, 16)
+
+[node name="lock" type="StaticBody2D" unique_id=1714314068 groups=["wall"]]
+collision_layer = 11
+collision_mask = 11
+script = ExtResource("1_unoey")
+
+[node name="ground" type="Area2D" parent="." unique_id=1541286817 groups=["wallground"]]
+
+[node name="hitbox" type="CollisionShape2D" parent="ground" unique_id=1446832799]
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1161533920]
+sprite_frames = SubResource("SpriteFrames_3si5t")
+animation = &"unlock"
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=2139499230]
+shape = SubResource("RectangleShape2D_g4v7s")
+debug_color = Color(0, 0.30980393, 0.6901961, 0.41960785)

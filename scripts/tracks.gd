@@ -1,5 +1,7 @@
 extends Node
 
+# hey glace this sucks can you make each point a node or something thanks in advance
+
 # ok so i came up with this solution for making the world map.
 # each point on the map will have its place in a dictionary in this global script,
 # and when the player moves, all the info that it needs is right here. i think it might work.
@@ -9,7 +11,7 @@ var current_point = "p1"
 var current_world_scene = ""
 var current_world_name = ""
 
-# im not sure if exporting these does anything but im a bit fan of exported variables so yeah.
+# im not sure if exporting these does anything but im a big fan of exported variables so yeah.
 @export var world0: Dictionary = {
 	"p1": {"up" = "p2", "left" = "no", "down" = "no", "right" = "no", "x" = 144, "y" = 144, "locked" = [], "thing" = ""},
 	"p2": {"up" = "no", "left" = "p4", "down" = "p1", "right" = "p3", "x" = 144, "y" = 80, "locked" = [], "thing" = ""},

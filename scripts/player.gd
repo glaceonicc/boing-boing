@@ -279,6 +279,8 @@ func die():
 		gl.deathcount += 1
 		gl.snakykilled.clear()
 		gl.snakyopen.clear()
+		for ids in gl.enemylockkills:
+			gl.enemylockkills.get(ids)["enemykilled"] = 0
 		respawn()
 
 func respawn():
