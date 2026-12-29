@@ -7,6 +7,10 @@
 atlas = ExtResource("2_jdacg")
 region = Rect2(16, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jdacg"]
+atlas = ExtResource("2_jdacg")
+region = Rect2(32, 0, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_nt6dc"]
 atlas = ExtResource("2_jdacg")
 region = Rect2(0, 0, 16, 16)
@@ -19,6 +23,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"false",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jdacg")
+}],
+"loop": 1,
+"name": &"prepare",
 "speed": 5.0
 }, {
 "frames": [{
@@ -38,7 +50,7 @@ script = ExtResource("1_jdacg")
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=267850092]
 sprite_frames = SubResource("SpriteFrames_27rev")
-animation = &"true"
+animation = &"false"
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=1865350960]
 shape = SubResource("RectangleShape2D_g4v7s")

@@ -130,13 +130,13 @@ func _physics_process(delta: float) -> void:
 				$shadow.visible = false
 				$dot.visible = false
 				if gl.can_jump == true:
-					active = true
-					vel_y = JUMP_VELOCITY
 					$sprite.play("down")
 					$dot.visible = true
 					$shadow.visible = true
 					DisplayServer.window_set_title(levelname)
 					move_and_slide()
+					vel_y = 1.0
+					active = true
 		
 	if gl.hitstop == true:
 		$flickertimer.paused = true
@@ -146,6 +146,12 @@ func _physics_process(delta: float) -> void:
 		$flickertimer.paused = false
 		$spiketimer.paused = false
 		$inputbuffering.paused = false
+	if active == false:
+		$flickertimer.paused = true
+		$spiketimer.paused = true
+	else:
+		$flickertimer.paused = false
+		$spiketimer.paused = false
 	
 # so maybe it'll be easier to understand my own code it i split it into functions like this
 
@@ -319,6 +325,7 @@ func respawn():
 	$sprite.visible = true
 	$sprite.play("sprout")
 	vel_y = 0
+	velocity = Vector2(0,0)
 
 func blockflicker():
 	var t = float(BPM) / 4

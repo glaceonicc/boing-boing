@@ -1,7 +1,5 @@
 extends Area2D
-
 #coding this caused me so much trouble just because i forgot you have to turn one shot on
-
 var broken = false
 var inside = false
 
@@ -14,6 +12,11 @@ func _process(delta: float) -> void:
 		$timer.start()
 		$sprite.play("crack")
 		broken = true
+	elif gl.active == false:
+		$sprite.play("default")
+		broken = false
+		$back.stop()
+		$timer.stop()
 
 
 func _on_timer_timeout() -> void:
@@ -22,16 +25,12 @@ func _on_timer_timeout() -> void:
 		$hitbox.set_deferred("disabled", true)
 		$back.start()
 
-
-
 func _on_detect_area_entered(area: Area2D) -> void:
 	if area.is_in_group("g"):
 		inside = true
-
 func _on_detect_area_exited(area: Area2D) -> void:
 	if area.is_in_group("g"):
 		inside = false
-
 
 func _on_back_timeout() -> void:
 	$hitbox.set_deferred("disabled", false)
@@ -40,6 +39,7 @@ func _on_back_timeout() -> void:
 
 func reset():
 	$back.stop()
+	$timer.stop()
 	$hitbox.set_deferred("disabled", false)
 	broken = false
 	$sprite.play("default")

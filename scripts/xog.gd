@@ -27,6 +27,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if gl.active == true:
+		$Timer.paused = false
 		if killed == false:
 			
 			if inside == true:
@@ -35,6 +36,8 @@ func _process(delta: float) -> void:
 		else:
 			visible = false
 			
+	else:
+		$Timer.paused = true
 
 func reset():
 	go_vector = position
@@ -51,7 +54,13 @@ func _on_kill_area_exited(area: Area2D) -> void:
 	if area.is_in_group("collect"):
 		inside = false
 
+func animation():
+	$sprite.play("open")
+	await get_tree().create_timer(0.5).timeout
+	$sprite.play("closed")
+
 func shoot():
+	animation()
 	if killed == false and gl.active == true:
 		var logs = l.instantiate()
 		logs.bullettype = "log"

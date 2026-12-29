@@ -48,7 +48,8 @@ script = ExtResource("1_e8d1l")
 z_index = 4
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_57qmd")
-animation = &"closed"
+animation = &"open"
+frame_progress = 0.8103051
 
 [node name="kill" type="Area2D" parent="." unique_id=107530660]
 
