@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://c3iqxajxmvkhj"]
+
+[ext_resource type="Script" uid="uid://dq1n4tmqtf4lq" path="res://scripts/onewaywall.gd" id="1_iathd"]
+[ext_resource type="Texture2D" uid="uid://dhq7ksw4nje3g" path="res://textures/elements/onewaygate.png" id="1_ulev0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(16, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iathd"]
+size = Vector2(20, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ulev0"]
+size = Vector2(15.875, 5)
+
+[sub_resource type="Animation" id="Animation_iathd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ix6aw"]
+resource_name = "rotating"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0471975511965976, 2.0943951023931953, 3.141592653589793]
+}
+
+[sub_resource type="Animation" id="Animation_7gxrf"]
+resource_name = "still"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h0tea"]
+_data = {
+&"RESET": SubResource("Animation_iathd"),
+&"rotating": SubResource("Animation_ix6aw"),
+&"still": SubResource("Animation_7gxrf")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ix6aw"]
+size = Vector2(35, 12)
+
+[node name="oneway" type="StaticBody2D" unique_id=1714314068 groups=["wall"]]
+collision_layer = 11
+collision_mask = 11
+script = ExtResource("1_iathd")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=343307427]
+position = Vector2(8, -7)
+texture = ExtResource("1_ulev0")
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=2139499230]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_g4v7s")
+one_way_collision = true
+debug_color = Color(0.88144577, 0.5568142, 0.21582821, 0.41960785)
+
+[node name="enter" type="Area2D" parent="." unique_id=1632008161]
+
+[node name="hitbox" type="CollisionShape2D" parent="enter" unique_id=449852242]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_iathd")
+debug_color = Color(1.1310726e-06, 0.64959127, 0.15001416, 0.41960785)
+
+[node name="exit" type="Area2D" parent="." unique_id=685649671]
+
+[node name="hitbox" type="CollisionShape2D" parent="exit" unique_id=1032125147]
+position = Vector2(-0.0625, -4.5)
+shape = SubResource("RectangleShape2D_ulev0")
+debug_color = Color(0.98073095, 0, 0.11450226, 0.41960785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1093730880]
+libraries/ = SubResource("AnimationLibrary_h0tea")
+
+[node name="past" type="Area2D" parent="." unique_id=370141801]
+
+[node name="hitbox2" type="CollisionShape2D" parent="past" unique_id=1462481887]
+position = Vector2(-0.5, -15)
+shape = SubResource("RectangleShape2D_ix6aw")
+debug_color = Color(1.1310726e-06, 0.64959127, 0.15001416, 0.41960785)
+
+[connection signal="area_entered" from="enter" to="." method="_on_enter_area_entered"]
+[connection signal="area_exited" from="enter" to="." method="_on_enter_area_exited"]
+[connection signal="area_exited" from="exit" to="." method="_on_exit_area_exited"]
+[connection signal="area_entered" from="past" to="." method="_on_past_area_entered"]
+[connection signal="area_exited" from="past" to="." method="_on_past_area_exited"]

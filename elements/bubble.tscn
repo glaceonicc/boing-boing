@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dka4qkduad5a4"]
+
+[ext_resource type="Script" uid="uid://bpody52cpr0ua" path="res://scripts/bubble.gd" id="1_23mv2"]
+[ext_resource type="Texture2D" uid="uid://doko12n8aknpa" path="res://textures/elements/bubble.png" id="2_ug1cw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3d458"]
+atlas = ExtResource("2_ug1cw")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6nee"]
+atlas = ExtResource("2_ug1cw")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3d458")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"ows",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6nee")
+}],
+"loop": 1,
+"name": &"pop",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_23mv2"]
+radius = 15.0
+
+[node name="bubble" type="Area2D" unique_id=1294998557]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_23mv2")
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=203286890]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=678464128]
+shape = SubResource("CircleShape2D_23mv2")
+
+[node name="timer" type="Timer" parent="." unique_id=630815814]
+one_shot = true
+
+[node name="back" type="Timer" parent="." unique_id=1055092253]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="timeout" from="timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="back" to="." method="_on_back_timeout"]
