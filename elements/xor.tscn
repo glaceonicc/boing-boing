@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://p0lxebmxtgjb"]
+
+[ext_resource type="Script" uid="uid://dcgcr21x55hm6" path="res://scripts/xor.gd" id="1_ujs7a"]
+[ext_resource type="Texture2D" uid="uid://5v7bp4io5qtl" path="res://textures/enemies/xor.png" id="2_ujs7a"]
+[ext_resource type="Script" uid="uid://cevulpm5j1xui" path="res://scripts/xorlaser.gd" id="3_4g75l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n5aoh"]
+radius = 5.0000005
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujs7a"]
+atlas = ExtResource("2_ujs7a")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4g75l"]
+atlas = ExtResource("2_ujs7a")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_57qmd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujs7a")
+}],
+"loop": 1,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4g75l")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ymui3"]
+points = PackedVector2Array(3.0000002, -4, -1.1905115e-08, -12.000002, -3.0000007, -3.0000002, -12.000003, -6.9555256e-08, -3.0000012, 3.0000007, -1.0609785e-06, 12.000002, 2.9999998, 3.0000012, 12.000001, 9.795183e-07)
+
+[node name="xor" type="RigidBody2D" unique_id=1394963580]
+z_index = 4
+collision_layer = 2
+collision_mask = 2
+gravity_scale = 0.0
+lock_rotation = true
+script = ExtResource("1_ujs7a")
+rotationspeed = 1.0
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=262030626]
+position = Vector2(0, -1.4901161e-07)
+rotation = -1.5707964
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("CircleShape2D_n5aoh")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1926727175]
+z_index = 4
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_57qmd")
+animation = &"open"
+metadata/_edit_lock_ = true
+
+[node name="kill" type="Area2D" parent="." unique_id=107530660]
+
+[node name="hitbox" type="CollisionShape2D" parent="kill" unique_id=1028904047]
+z_index = 5
+position = Vector2(-4.5498146e-07, -5.364418e-07)
+rotation = -1.5707964
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("ConvexPolygonShape2D_ymui3")
+debug_color = Color(0.77269053, 0.15136263, 0.99999994, 0.41960785)
+
+[node name="detectors" type="Node2D" parent="." unique_id=1971712299]
+
+[node name="detector1" type="RayCast2D" parent="detectors" unique_id=1963830889]
+target_position = Vector2(0, 75)
+collision_mask = 8
+
+[node name="detector2" type="RayCast2D" parent="detectors" unique_id=2030522447]
+target_position = Vector2(75, 0)
+collision_mask = 8
+
+[node name="detector3" type="RayCast2D" parent="detectors" unique_id=317635607]
+target_position = Vector2(0, -75)
+collision_mask = 8
+
+[node name="detector4" type="RayCast2D" parent="detectors" unique_id=1859451873]
+target_position = Vector2(-75, 0)
+collision_mask = 8
+
+[node name="killers" type="Node2D" parent="." unique_id=327444464]
+
+[node name="killer1" type="RayCast2D" parent="killers" unique_id=814153478]
+target_position = Vector2(0, 0)
+collision_mask = 16
+collide_with_areas = true
+script = ExtResource("3_4g75l")
+
+[node name="killer2" type="RayCast2D" parent="killers" unique_id=1232814045]
+target_position = Vector2(0, 0)
+collision_mask = 16
+collide_with_areas = true
+script = ExtResource("3_4g75l")
+
+[node name="killer3" type="RayCast2D" parent="killers" unique_id=411500970]
+target_position = Vector2(0, 0)
+collision_mask = 16
+collide_with_areas = true
+script = ExtResource("3_4g75l")
+
+[node name="killer4" type="RayCast2D" parent="killers" unique_id=1064443922]
+target_position = Vector2(0, 0)
+collision_mask = 16
+collide_with_areas = true
+script = ExtResource("3_4g75l")
+
+[node name="laser" type="Node2D" parent="." unique_id=636394855]
+
+[node name="laser1" type="Line2D" parent="laser" unique_id=373474119]
+points = PackedVector2Array(0, 0, 0, 0)
+closed = true
+width = 4.0
+default_color = Color(1, 0, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="laser2" type="Line2D" parent="laser" unique_id=284049586]
+points = PackedVector2Array(0, 0, 0, 0)
+closed = true
+width = 4.0
+default_color = Color(1, 0, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="laser3" type="Line2D" parent="laser" unique_id=1739023481]
+points = PackedVector2Array(0, 0, 0, 0)
+closed = true
+width = 4.0
+default_color = Color(1, 0, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="laser4" type="Line2D" parent="laser" unique_id=1314371817]
+points = PackedVector2Array(0, 0, 0, 0)
+closed = true
+width = 4.0
+default_color = Color(1, 0, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[connection signal="area_entered" from="kill" to="." method="_on_kill_area_entered"]
+[connection signal="area_exited" from="kill" to="." method="_on_kill_area_exited"]

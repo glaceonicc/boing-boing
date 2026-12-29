@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://ke0k32p0w70l" path="res://elements/camera.tscn" id="12_mrdb8"]
 [ext_resource type="PackedScene" uid="uid://de03v8q1a15ki" path="res://elements/player.tscn" id="13_1nhwc"]
 [ext_resource type="PackedScene" uid="uid://b4uq7dpdjeh45" path="res://elements/thewalking.tscn" id="14_r0hsk"]
+[ext_resource type="PackedScene" uid="uid://p0lxebmxtgjb" path="res://elements/xor.tscn" id="15_q83um"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_no1hg"]
 scenes/1/scene = ExtResource("2_v2j5d")
@@ -74,3 +75,11 @@ position = Vector2(73, -66)
 
 [node name="thewalking2" parent="." unique_id=2038422979 instance=ExtResource("14_r0hsk")]
 position = Vector2(-103, 4)
+
+[node name="xor" parent="." unique_id=1394963580 instance=ExtResource("15_q83um")]
+position = Vector2(95, 50)
+rotationspeed = 5.0
+direction = -1
+
+[node name="xor2" parent="." unique_id=433257878 instance=ExtResource("15_q83um")]
+position = Vector2(33, 2)
