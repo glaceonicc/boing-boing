@@ -6,6 +6,7 @@ var resets = false
 var deatahs = false
 var sight = false
 var aiming = false
+var shooting = false
 var stage = 0 #animationes
 # 1 - rumble
 # 2 - popping
@@ -25,11 +26,21 @@ var state = "closed"
 @export var bounce := true
 @export var killable := false # killable
 @export var kill := false # if kills you
+@export var spikes := false # if you can kill it
+
+@export var lockID: int
 
 @export var ID := 0
 
 func _ready() -> void:
 	gl.connect("die", reset)
+	if lockID != 0:
+		if ID not in gl.snakysinlock:
+			gl.snakysinlock.append(ID)
+			gl.enemylockkills.get(lockID)["enemycount"] += 1
+	$sprite.play("closed")
+	$shoot/aimer.visible = false
+	$shoot/laserer.visible = false
 	
 
 func killed():
@@ -56,14 +67,16 @@ func _process(delta: float) -> void:
 			
 			if inside == true: # if touching player
 				if killable == true: # script for killable
-					if gl.play_elevation > 5 and gl.play_elevation < 12 and gl.hitstop == false:
+					if gl.play_elevation > 5 and gl.play_elevation < 12 and gl.hitstop == false and spikes == false:
 						death(true)
 						if gl.can_bounce == true or gl.hitstopjump == true:
 							gl.emit_signal("high_boing", killable)
 							gl.hitstopjump = false
 						else:
 							gl.emit_signal("boing", killable)
-							
+					if gl.play_elevation > 5 and gl.play_elevation < 12 and gl.hitstop == false and spikes == true:
+						gl.emit_signal("kill")
+						inside = false
 				if 0 <= gl.play_elevation and gl.play_elevation < 5 and kill == true:
 					gl.emit_signal("kill")
 					inside = false
@@ -98,56 +111,70 @@ func hideback():
 	gl.snakyopen.erase(ID)
 
 func idle():
-	state = "idle"
-	await get_tree().create_timer(0.5).timeout
-	if sight == false:
-		hideback()
-	elif killed() == false and sight == true:
-		aim()
+	if !killed() and gl.active == true:
+		state = "idle"
+		await get_tree().create_timer(0.5).timeout
+		if !killed() and gl.active == true:
+			if sight == false:
+				hideback()
+			elif killed() == false and sight == true:
+				aim()
+		else:
+			reset()
+	else:
+		reset()
 
 func aim():
-	aiming = true
-	stage = 4
-	await get_tree().create_timer(1.0).timeout
-	aiming = false
-	if $shoot/laser.is_colliding():
-		aimpoint = to_local($shoot/laser.get_collision_point()) + Vector2(0.0, 7.0)
-		$shoot/killlaser.rotation = 0
-		collided = true
+	if !killed() and gl.active == true and state == "idle":
+		aiming = true
+		stage = 4
+		await get_tree().create_timer(1.0).timeout
+		aiming = false
+		if $shoot/laser.is_colliding():
+			aimpoint = to_local($shoot/laser.get_collision_point()) + Vector2(0.0, 7.0)
+			$shoot/killlaser.rotation = 0
+			collided = true
+		else:
+			aimpoint = gl.play_pos
+			collided = false
+		await get_tree().create_timer(0.5).timeout
+		if !killed() and gl.active == true:
+			stage = 5
+			shoot()
+		else:
+			reset()
 	else:
-		aimpoint = gl.play_pos
-		collided = false
-	await get_tree().create_timer(0.5).timeout
-	stage = 5
-	shoot()
+		reset()
 
 func shoot():
-	if collided == true:
-		$shoot/killlaser.target_position = aimpoint
+	if !killed() and gl.active == true and state == "idle":
+		if collided == true:
+			$shoot/killlaser.target_position = aimpoint
+		else:
+			$shoot/killlaser.target_position = Vector2(150.0, 0.0)
+			$shoot/killlaser.look_at(aimpoint)
+		shooting = true
+		$shoot/killlaser.enabled = true
+		$shoot/killlaser.force_raycast_update()
+		await get_tree().create_timer(0.5).timeout
+		$shoot/killlaser.enabled = false
+		shooting = false
+		$shoot/killlaser.force_raycast_update()
+		idle()
 	else:
-		$shoot/killlaser.target_position = Vector2(150.0, 0.0)
-		$shoot/killlaser.look_at(aimpoint)
-	$shoot/killlaser.enabled = true
-	$shoot/killlaser.force_raycast_update()
-	await get_tree().create_timer(0.5).timeout
-	$shoot/killlaser.enabled = false
-	$shoot/killlaser.force_raycast_update()
-	idle()
+		reset()
 
 func reset():
 	resets = true
-	$animate.stop()
-	z_index = 5
+	aiming = false
+	collided = false
 	deatahs = false
-	$animate.play("appear")
+	state = "closed"
 	stage = 0
-	$shoot/aimer.visible = false
-	$shoot/killlaser.enabled = false
-	$shoot/killlaser.force_raycast_update()
+	resetthelaserbro()
 	sight = false
 	kill = false
 	killable = false
-	visible = true
 
 func _on_kill_area_entered(area: Area2D) -> void:
 	if area.is_in_group("collect"):
@@ -165,12 +192,16 @@ func _on_sight_area_exited(area: Area2D) -> void:
 func death(yes):
 	deatahs = true
 	gl.hitstop = true
+	resetthelaserbro()
+	if lockID != 0:
+		gl.enemylockkills.get(lockID)["enemykilled"] += 1
 	state = "closed"
 	var a = $sprite.get_modulate()
 	$sprite.set_modulate(Color(100.0, 100.0, 100.0))
 	$sprite.play("die")
 	
 	await get_tree().create_timer(hitstoptime).timeout
+	resetthelaserbro()
 	if resets == true:
 		$sprite.set_modulate(a)
 		resets = false
@@ -192,7 +223,9 @@ func death(yes):
 		gl.kcc += 1
 		gl.snakykilled.append(ID)
 		$sprite.play("die")
+		resetthelaserbro()
 		await get_tree().create_timer(0.5).timeout
+		resetthelaserbro()
 		$sprite.play("closed")
 		$animate.play("RESET")
 
@@ -215,18 +248,19 @@ func spriteupdate():
 		else:
 			if state == "closed":
 				$sprite.play("closed")
+				$shoot/aimer.visible = false
 				$shoot/laserer.visible = false
 			elif state == "idle":
 				$sprite.play("idle")
 				$shoot/laserer.visible = false
-		if $shoot/aimer.visible == true:
+		if aiming == true:
 			if $shoot/laser.is_colliding() == true:
 				$shoot/aimer.rotation = 0
 				$shoot/aimer.set_point_position(1, to_local($shoot/laser.get_collision_point()))
 			else:
 				$shoot/aimer.set_point_position(1, Vector2(150.0, 0.0))
-				$shoot/aimer.look_at(aimpoint)
-		if $shoot/laserer.visible == true:
+				$shoot/aimer.look_at(gl.play_pos)
+		if shooting == true:
 			if collided == true:
 				$shoot/laserer.rotation = 0
 				$shoot/laserer.set_point_position(1, aimpoint)
@@ -237,4 +271,9 @@ func spriteupdate():
 		$sprite.play("closed")
 		$shoot/aimer.visible = false
 		$shoot/laserer.visible = false
-		
+
+func resetthelaserbro():
+	$shoot/aimer.visible = false
+	$shoot/laserer.visible = false
+	$shoot/killlaser.enabled = false
+	$shoot/killlaser.force_raycast_update()

@@ -13,10 +13,15 @@ func _process(delta: float) -> void:
 		tmpy = false
 	else:
 		tmpy = true
-	if position.y > gl.play_y + 10 and position.y > gl.max_y and tmpy == false:
+	if position.y > gl.play_y + 10 and position.y > gl.max_y and tmpy == false and gl.active == true:
 		var cynober = position.y - gl.play_y + 10
 		cynober *= 6
 		position.y =  move_toward(position.y, gl.play_y - 10, cynober*delta)
+	if gl.active == false:
+		if gl.checkpointnew == true:
+			position.y = (gl.checkpointxy.y - 10)
+		else: 
+			position.y = 0
 	
 	$timer/time.text = str(gl.time)
 	$points/amount.text = str(gl.points)

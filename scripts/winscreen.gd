@@ -195,4 +195,6 @@ func thegreatreset():
 	gl.deathcount = 0
 	gl.snakykilled.clear()
 	gl.snakyopen.clear()
+	gl.enemylockkills.clear()
+	gl.snakysinlock.clear()
 	

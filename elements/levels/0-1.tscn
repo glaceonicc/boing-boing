@@ -196,7 +196,7 @@ position = Vector2(-13, -172)
 position = Vector2(116, -112)
 
 [node name="snaky" parent="." unique_id=705388550 instance=ExtResource("26_m7sbm")]
-position = Vector2(40, -104)
+position = Vector2(42, -29)
 metadata/_edit_group_ = true
 
 [node name="snaky2" parent="." unique_id=1946091293 instance=ExtResource("26_m7sbm")]

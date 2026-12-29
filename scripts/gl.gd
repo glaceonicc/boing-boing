@@ -54,6 +54,7 @@ var cameraystop = false # if camera y movement is stopped
 var snakykilled = [] #snakys killed (by ID)
 var snakyopen = [] #snakys open (by ID)
 var enemylockkills= {} #enemies killed collection
+var snakysinlock = []
 
 var a1 = 0 # the flowerbar and chromabar variables
 var a2 = 0

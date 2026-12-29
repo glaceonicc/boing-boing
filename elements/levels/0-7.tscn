@@ -28,7 +28,9 @@
 [ext_resource type="PackedScene" uid="uid://jq4ukot7tnb3" path="res://elements/yorb.tscn" id="25_rkxrw"]
 [ext_resource type="PackedScene" uid="uid://jy0v6as4sodi" path="res://elements/sen.tscn" id="26_voq2s"]
 [ext_resource type="PackedScene" uid="uid://cun1w8353ayu5" path="res://elements/kiki.tscn" id="28_voq2s"]
+[ext_resource type="PackedScene" uid="uid://rvxyuld6owmo" path="res://elements/snaky.tscn" id="29_2ouo8"]
 [ext_resource type="PackedScene" uid="uid://emtkutmiur5i" path="res://elements/enemylock.tscn" id="29_nvlvw"]
+[ext_resource type="PackedScene" uid="uid://brimjiccs31ui" path="res://elements/spikysnaky.tscn" id="31_5upo3"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_no1hg"]
 scenes/1/scene = ExtResource("2_litdv")
@@ -85,6 +87,14 @@ levelname = "❀ enemytests ♫ ~ none     "
 [node name="lock" parent="." unique_id=1714314068 instance=ExtResource("29_nvlvw")]
 position = Vector2(120, -56)
 ID = 1
+
+[node name="lock2" parent="." unique_id=623249749 instance=ExtResource("29_nvlvw")]
+position = Vector2(120, -936)
+ID = 2
+
+[node name="lock3" parent="." unique_id=255801428 instance=ExtResource("29_nvlvw")]
+position = Vector2(136, -936)
+ID = 2
 
 [node name="enemies" type="Node" parent="." unique_id=599362528]
 
@@ -167,6 +177,21 @@ bullet = "res://elements/floring.tscn"
 [node name="kiki" parent="enemies" unique_id=235843676 instance=ExtResource("28_voq2s")]
 position = Vector2(-104, -680)
 
+[node name="snaky2" parent="enemies" unique_id=2038895854 instance=ExtResource("29_2ouo8")]
+position = Vector2(-104, -904)
+lockID = 2
+ID = 1
+
+[node name="snaky3" parent="enemies" unique_id=795868653 instance=ExtResource("29_2ouo8")]
+position = Vector2(72, -904)
+lockID = 2
+ID = 2
+
+[node name="snaky4" parent="enemies" unique_id=978256051 instance=ExtResource("29_2ouo8")]
+position = Vector2(72, -824)
+lockID = 2
+ID = 2
+
 [node name="tutorial" type="Node" parent="." unique_id=872436526]
 
 [node name="elements" type="Node" parent="." unique_id=424604090]
@@ -204,3 +229,8 @@ Y = -720.0
 position = Vector2(0, -864)
 scale = Vector2(14.456, 6.464)
 Y = -864.0
+
+[node name="snaky" parent="." unique_id=785264597 instance=ExtResource("31_5upo3")]
+position = Vector2(-104, -824)
+lockID = 2
+ID = 1
