@@ -9,7 +9,7 @@ var play_pos
 var aim
 var play_elevation
 var checkpointnew
-var checkpointxy
+var checkpointxy = Vector2(1000.0, 0.0)
 var active
 var hitstop = false
 var can_jump # so it's called "can_jump" but it's like checking if space is pressed by the hold and bufferthings and if its touching the ground

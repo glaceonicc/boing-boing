@@ -153,6 +153,7 @@ func _process(delta: float) -> void:
 		$gflower4.play("no")
 
 func thegreatreset():
+	gl.checkpointxy = Vector2(1000.0, 0.0)
 	gl.a1 = 0
 	gl.a2 = 0
 	gl.a3 = 0

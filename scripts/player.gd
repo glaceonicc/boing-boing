@@ -53,10 +53,11 @@ var active = false # if you started playing (press space to start)
 
 
 func _ready() -> void:
-	position.x = startpos_x
-	position.y = startpos_y
-	checkpoint_x = startpos_x
-	checkpoint_y = startpos_y
+	if gl.checkpointxy != Vector2(1000.0, 0.0):
+		position = gl.checkpointxy
+	else:
+		position.x = startpos_x
+		position.y = startpos_y
 	gl.checkpointnew = false
 	gl.t1 = time1
 	gl.t2 = time2
@@ -287,12 +288,13 @@ func die():
 		gl.snakyopen.clear()
 		for ids in gl.enemylockkills:
 			gl.enemylockkills.get(ids)["enemykilled"] = 0
+		get_tree().reload_current_scene()
 		respawn()
 
 func respawn():
 	if gl.checkpointnew == false: # respawning without a checkpoint
-		position.x = checkpoint_x
-		position.y = checkpoint_y
+		position.x = startpos_x
+		position.y = startpos_y
 		gl.star1 = false
 		gl.star2 = false
 		gl.star3 = false
